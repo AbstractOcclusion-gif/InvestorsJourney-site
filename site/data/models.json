@@ -1,0 +1,22 @@
+{
+  "schema": "investors.models",
+  "version": 1,
+  "models": [
+    {
+      "id": "rose-house",
+      "url": "/models/rose-house.glb",
+      "lat": 43.440148,
+      "lon": 2.881644,
+      "yawDeg": 0,
+      "scale": 1,
+      "yOffsetM": 0,
+      "lengthM": 14,
+      "fitToBuilding": true,
+      "hideBuildingsWithinM": 22,
+      "levelGround": true,
+      "levelMarginM": 2,
+      "levelBlendM": 4,
+      "visible": true
+    }
+  ]
+}

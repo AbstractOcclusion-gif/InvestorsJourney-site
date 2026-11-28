@@ -1,0 +1,17 @@
+{
+  "schema": "investors.pools",
+  "version": 1,
+  "pools": [
+    {
+      "id": "natural-pool",
+      "lat": 43.44012,
+      "lon": 2.882072,
+      "lengthM": 11.0,
+      "widthM": 6.5,
+      "yawDeg": 100,
+      "depthM": 1.6,
+      "waterBelowRimM": 0.25,
+      "rimHeightM": 0.05
+    }
+  ]
+}

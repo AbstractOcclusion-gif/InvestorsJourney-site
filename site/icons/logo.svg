@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Source de la Tranquillité mark: a green hillside, a ribbon of spring water sliding out of it down to the pool.
+       Colours come from the page's CSS variables (they inherit into <use>), with fallbacks for direct viewing. -->
+  <symbol id="mark" viewBox="0 0 64 64">
+    <path d="M6 46c6-14 14-22 24-26 4-2 8-2 10 2-6 1-11 5-15 12-3 5-5 9-7 14z" fill="var(--logo-hill,#34533C)"/>
+    <path d="M40 22c-2 6-1 12 4 18 4 5 6 10 4 16-6-1-11-5-14-11-3-7-2-15 6-23z" fill="var(--logo-water,#5B8A8F)"/>
+    <path d="M36 50c-6-3-10-9-9-17 2 7 6 12 11 15" fill="var(--logo-water-light,#8FB5B4)"/>
+    <path d="M8 58c8-5 36-5 48 0M16 62c6-3 24-3 32 0" fill="none" stroke="var(--logo-water,#5B8A8F)" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <use href="#mark" width="64" height="64"/>
+</svg>

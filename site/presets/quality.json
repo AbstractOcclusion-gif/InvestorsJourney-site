@@ -1,0 +1,177 @@
+{
+  "levels": {
+    "low": {
+      "renderer": {
+        "pixelRatio": 1,
+        "minPixelRatio": 0.6,
+        "antialias": false
+      },
+      "sky": {
+        "quality": "mobile",
+        "captureInterval": 0.55,
+        "clouds": true,
+        "sunShafts": false,
+        "count": 300
+      },
+      "world": {
+        "grassDetail": false,
+        "grassTufts": false,
+        "dryGrass": false,
+        "delight": 0.7,
+        "wind": true
+      },
+      "vegetation": {
+        "treeStyle": "leaved",
+        "treeRadiusM": 30,
+        "treeKeep": 1,
+        "treeScale": 1,
+        "grassRadiusM": 18,
+        "grassDensity": 0.45,
+        "farDensity": 0.3,
+        "lodDistanceM": 10,
+        "grassKind": "blades",
+        "shrubs": false
+      },
+      "water": {
+        "style": "simple",
+        "captureScale": 0.5,
+        "foam": 0.6,
+        "foamFeather": 0.5,
+        "refraction": 0.4,
+        "speed": 1,
+        "clarity": 1,
+        "reflection": 1
+      },
+      "skirt": {}
+    },
+    "medium": {
+      "renderer": {
+        "pixelRatio": 1.25,
+        "minPixelRatio": 0.75,
+        "antialias": true
+      },
+      "sky": {
+        "quality": "low",
+        "clouds": true,
+        "sunShafts": false,
+        "count": 800
+      },
+      "world": {
+        "grassDetail": true,
+        "grassTufts": false,
+        "dryGrass": false,
+        "delight": 0.7,
+        "wind": true
+      },
+      "vegetation": {
+        "treeStyle": "leaved",
+        "treeRadiusM": 45,
+        "treeKeep": 1,
+        "treeScale": 1,
+        "grassRadiusM": 32,
+        "grassDensity": 0.75,
+        "farDensity": 0.45,
+        "lodDistanceM": 16,
+        "grassKind": "clumps",
+        "shrubs": true
+      },
+      "water": {
+        "style": "surface",
+        "captureScale": 0.5,
+        "foam": 0.6,
+        "foamFeather": 0.5,
+        "refraction": 0.4,
+        "speed": 1,
+        "clarity": 1,
+        "reflection": 1
+      },
+      "skirt": {}
+    },
+    "high": {
+      "renderer": {
+        "pixelRatio": 2,
+        "minPixelRatio": 1,
+        "antialias": true
+      },
+      "sky": {
+        "quality": "medium",
+        "clouds": true,
+        "sunShafts": true,
+        "count": 1200
+      },
+      "world": {
+        "grassDetail": true,
+        "grassTufts": false,
+        "dryGrass": false,
+        "delight": 0.7,
+        "wind": true
+      },
+      "vegetation": {
+        "treeStyle": "leaved",
+        "treeRadiusM": 70,
+        "treeKeep": 1,
+        "treeScale": 1,
+        "grassRadiusM": 48,
+        "grassDensity": 1,
+        "farDensity": 0.6,
+        "lodDistanceM": 24,
+        "grassKind": "clumps",
+        "shrubs": true
+      },
+      "water": {
+        "style": "surface",
+        "captureScale": 0.5,
+        "foam": 0.6,
+        "foamFeather": 0.5,
+        "refraction": 0.4,
+        "speed": 1,
+        "clarity": 1,
+        "reflection": 1
+      },
+      "skirt": {}
+    },
+    "ultra": {
+      "renderer": {
+        "pixelRatio": 2,
+        "minPixelRatio": 1,
+        "antialias": true
+      },
+      "sky": {
+        "quality": "high",
+        "clouds": true,
+        "sunShafts": true,
+        "count": 1600
+      },
+      "world": {
+        "grassDetail": true,
+        "grassTufts": false,
+        "dryGrass": false,
+        "delight": 0.7,
+        "wind": true
+      },
+      "vegetation": {
+        "treeStyle": "leaved",
+        "treeRadiusM": 1000,
+        "treeKeep": 1,
+        "treeScale": 1,
+        "grassRadiusM": 60,
+        "grassDensity": 1,
+        "farDensity": 0.7,
+        "lodDistanceM": 30,
+        "grassKind": "clumps",
+        "shrubs": true
+      },
+      "water": {
+        "style": "surface",
+        "captureScale": 0.75,
+        "foam": 0.6,
+        "foamFeather": 0.5,
+        "refraction": 0.4,
+        "speed": 1,
+        "clarity": 1,
+        "reflection": 1
+      },
+      "skirt": {}
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "schema": "investorsjourney.site-layout",
+  "version": 1,
+  "origin": { "lat": 43.440124, "lon": 2.881966 },
+  "boundaries": { "schema": "three-kit.boundary-layout", "version": 1, "runs": [] }
+}

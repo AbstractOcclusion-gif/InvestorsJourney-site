@@ -1,0 +1,7 @@
+# Imported inside the tarotmaster.fr site block (TarotMaster's Caddyfile imports /etc/caddy/tarotmaster.d/*.caddy):
+# the test site at https://tarotmaster.fr/rose/ until the retreat has its own domain. Installed by install.sh.
+redir /rose /rose/
+handle_path /rose/* {
+	root * /var/www/investorsjourney
+	file_server
+}

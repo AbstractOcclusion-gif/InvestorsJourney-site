@@ -1,0 +1,239 @@
+{
+  "start": {
+    "poi": "rose-zone",
+    "aerialDistanceM": 520,
+    "aerialElevationDeg": 48,
+    "glideSeconds": 6
+  },
+  "access": {
+    "name": {
+      "en": "Babeau-Bouldoux",
+      "fr": "Babeau-Bouldoux"
+    },
+    "lat": 43.434088,
+    "lon": 2.907269,
+    "note": "the only road in: Chemin rural de Malibert à Babeau"
+  },
+  "pois": [
+    {
+      "id": "rose-zone",
+      "name": {
+        "en": "Rose's place",
+        "fr": "Chez Rose"
+      },
+      "category": "zone",
+      "lat": 43.440124,
+      "lon": 2.881966,
+      "zoneRadiusM": 45,
+      "focusElevationDeg": 40,
+      "zoneView": true,
+      "marker": false,
+      "text": {
+        "en": "The farmhouse, its greenhouse, the spring-fed stream and pool, the bungalows and the mini-farm, gathered in one clearing.",
+        "fr": "La maison, sa serre, le ruisseau et le bassin de source, les bungalows et la mini-ferme, réunis dans une même clairière."
+      },
+      "photos": []
+    },
+    {
+      "id": "rose-house",
+      "name": {
+        "en": "Rose's house",
+        "fr": "Maison de Rose"
+      },
+      "category": "zone",
+      "lat": 43.44013,
+      "lon": 2.881644,
+      "zoneRadiusM": 12,
+      "focusDistanceM": 70,
+      "focusElevationDeg": 30,
+      "text": {
+        "en": "The heart of the project: the farmhouse where every stay begins, beside the spring that feeds the valley.",
+        "fr": "Le cœur du projet : la maison où chaque séjour commence, près de la source qui alimente la vallée."
+      },
+      "photos": [],
+      "parent": "rose-zone",
+      "showOutsideZone": true
+    },
+    {
+      "id": "spring-adous",
+      "name": {
+        "en": "Source de l'Adous",
+        "fr": "Source de l'Adous"
+      },
+      "category": "water",
+      "lat": 43.439937,
+      "lon": 2.885625,
+      "zoneRadiusM": 30,
+      "focusDistanceM": 50,
+      "focusElevationDeg": 35,
+      "text": {
+        "en": "A natural spring of the valley, chemical-free water on its way to the pool.",
+        "fr": "Une source naturelle de la vallée, une eau sans produits chimiques en route vers le bassin."
+      },
+      "photos": []
+    },
+    {
+      "id": "pep-centre",
+      "name": {
+        "en": "Centre Malibert PEP 34",
+        "fr": "Centre Malibert PEP 34"
+      },
+      "category": "building",
+      "lat": 43.438255,
+      "lon": 2.88054,
+      "zoneRadiusM": 50,
+      "focusDistanceM": 120,
+      "focusElevationDeg": 35,
+      "text": {
+        "en": "The neighbouring holiday centre, a landmark of the hamlet.",
+        "fr": "Le centre de vacances voisin, repère du hameau."
+      },
+      "photos": [],
+      "zoneView": true
+    },
+    {
+      "id": "hamlet-east",
+      "name": {
+        "en": "East hamlet",
+        "fr": "Hameau est"
+      },
+      "category": "building",
+      "lat": 43.439926,
+      "lon": 2.885481,
+      "zoneRadiusM": 40,
+      "focusDistanceM": 90,
+      "focusElevationDeg": 35,
+      "text": {
+        "en": "Houses of the eastern hamlet, along the Babeau track.",
+        "fr": "Les maisons du hameau est, le long du chemin de Babeau."
+      },
+      "photos": []
+    },
+    {
+      "id": "greenhouse",
+      "name": {
+        "en": "Medicinal greenhouse",
+        "fr": "Serre médicinale"
+      },
+      "category": "zone",
+      "lat": 43.440199,
+      "lon": 2.881734,
+      "zoneRadiusM": 12,
+      "focusDistanceM": 45,
+      "focusElevationDeg": 35,
+      "text": {
+        "en": "A larger greenhouse behind the farmhouse would grow a wide variety of medicinal plants.",
+        "fr": "Une grande serre derrière la maison accueillerait une large variété de plantes médicinales."
+      },
+      "gridCells": [
+        "G6"
+      ],
+      "parent": "rose-zone",
+      "clearVegetation": true,
+      "photos": [
+        "cascade.jpg"
+      ]
+    },
+    {
+      "id": "stream",
+      "name": {
+        "en": "Spring-fed stream",
+        "fr": "Ruisseau de source"
+      },
+      "category": "water",
+      "lat": 43.440154,
+      "lon": 2.881919,
+      "zoneRadiusM": 22,
+      "focusDistanceM": 45,
+      "focusElevationDeg": 35,
+      "text": {
+        "en": "A narrow channel would run behind the farmhouse, through the greenhouse, and into the pool.",
+        "fr": "Un étroit ruisseau passerait derrière la maison, traverserait la serre et rejoindrait le bassin."
+      },
+      "gridCells": [
+        "G6",
+        "H6",
+        "I7"
+      ],
+      "parent": "rose-zone",
+      "clearVegetation": true,
+      "photos": []
+    },
+    {
+      "id": "bungalows",
+      "name": {
+        "en": "Earthen bungalows",
+        "fr": "Bungalows en terre"
+      },
+      "category": "zone",
+      "lat": 43.440199,
+      "lon": 2.882104,
+      "zoneRadiusM": 12,
+      "focusDistanceM": 45,
+      "focusElevationDeg": 35,
+      "text": {
+        "en": "Three eco-friendly guest bungalows would use rounded earthen walls and low planted roofs that blend into the hillside.",
+        "fr": "Trois bungalows écologiques aux murs de terre arrondis et aux toits végétalisés se fondraient dans la colline."
+      },
+      "gridCells": [
+        "I6"
+      ],
+      "parent": "rose-zone",
+      "clearVegetation": true,
+      "photos": [
+        "bungalows.jpg"
+      ]
+    },
+    {
+      "id": "pool",
+      "name": {
+        "en": "Natural pool and sauna",
+        "fr": "Bassin naturel et sauna"
+      },
+      "category": "zone",
+      "lat": 43.440065,
+      "lon": 2.882104,
+      "zoneRadiusM": 12,
+      "focusDistanceM": 45,
+      "focusElevationDeg": 35,
+      "text": {
+        "en": "Spring water would feed the existing pool without added pool chemicals, beside a wood-fired sauna and a hot basin.",
+        "fr": "L'eau de source alimenterait le bassin existant sans produits chimiques, près d'un sauna au bois et d'un bain chaud."
+      },
+      "gridCells": [
+        "I7"
+      ],
+      "parent": "rose-zone",
+      "clearVegetation": true,
+      "photos": [
+        "sauna.jpg"
+      ]
+    },
+    {
+      "id": "mini-farm",
+      "name": {
+        "en": "Mini-farm",
+        "fr": "Mini-ferme"
+      },
+      "category": "zone",
+      "lat": 43.439997,
+      "lon": 2.882289,
+      "zoneRadiusM": 15,
+      "focusDistanceM": 45,
+      "focusElevationDeg": 35,
+      "text": {
+        "en": "A small enclosure and shelter would sit back from the entrance under the shade of the trees.",
+        "fr": "Un petit enclos et un abri, en retrait de l'entrée, à l'ombre des arbres."
+      },
+      "gridCells": [
+        "J7",
+        "J8"
+      ],
+      "parent": "rose-zone",
+      "clearVegetation": true,
+      "photos": [
+        "mini-farm.jpg"
+      ]
+    }
+  ]
+}

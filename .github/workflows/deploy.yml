@@ -1,0 +1,38 @@
+# Installs the already built site (site/, pushed from the private InvestorsJourney repo) on the VPS shared with
+# TarotMaster: https://tarotmaster.fr/rose/ until the retreat has its own domain. Secrets: VPS_HOST, VPS_SSH_KEY.
+# This repo is public so its Actions minutes are free; it holds only what visitors download anyway.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # One deploy at a time; a newer push waits for the running one.
+    concurrency: deploy-investorsjourney
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      VPS_USER: debian
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install on the VPS
+        run: |
+          if [ -z "$VPS_HOST" ] || [ -z "$VPS_SSH_KEY" ]; then
+            echo "VPS_HOST or VPS_SSH_KEY missing: nothing deployed."
+            exit 1
+          fi
+          tar -czf deploy/site.tar.gz -C site .
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 30 "$VPS_HOST" >> ~/.ssh/known_hosts
+          SSH="ssh -i $HOME/.ssh/deploy_key $VPS_USER@$VPS_HOST"
+          $SSH 'rm -rf /tmp/investorsjourney-deploy && mkdir -p /tmp/investorsjourney-deploy'
+          scp -i ~/.ssh/deploy_key deploy/install.sh deploy/investorsjourney.caddy deploy/site.tar.gz "$VPS_USER@$VPS_HOST:/tmp/investorsjourney-deploy/"
+          $SSH 'sudo bash /tmp/investorsjourney-deploy/install.sh'

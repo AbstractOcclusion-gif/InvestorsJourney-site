@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Source de la Tranquillité — Fa Fon la Valley</title>
+<link rel="alternate" hreflang="fr" href="fr/index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<script>
+  // Sends the visitor to their language: the one they picked on the site before, else the browser's, else English.
+  // The language list and the storage key match public/app.js and site/site.json.
+  (function () {
+    var LANGUAGES = ["fr", "en"], FALLBACK = "en", STORAGE_KEY = "site-language";
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (error) { /* storage blocked: use the browser's language */ }
+    var browser = (navigator.language || FALLBACK).slice(0, 2).toLowerCase();
+    var language = LANGUAGES.indexOf(saved) >= 0 ? saved : LANGUAGES.indexOf(browser) >= 0 ? browser : FALLBACK;
+    location.replace(language + "/index.html" + location.search + location.hash);
+  })();
+</script>
+</head>
+<body>
+<p><a href="fr/index.html">Français</a> · <a href="en/index.html">English</a></p>
+</body>
+</html>

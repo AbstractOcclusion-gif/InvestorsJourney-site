@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La vallée en 3D — Source de la Tranquillité — Fa Fon la Valley</title>
+<meta name="description" content="Explorez la vraie vallée de Fa Fon en 3D : relief, forêt, rivière et ciel.">
+<link rel="alternate" hreflang="fr" href="../fr/experience.html">
+<link rel="alternate" hreflang="en" href="../en/experience.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* Page-specific: full-bleed 3D stage below the fixed top bar */
+  #hdr.solid{box-shadow:none}
+  .stage{position:fixed;inset:var(--nav-height) 0 0 0;background:var(--paper)}
+  .stage iframe{width:100%;height:100%;border:0;display:block}
+
+  /* Branded loader / fallback overlay */
+  .stage-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:var(--pad);transition:opacity .6s var(--ease);background:var(--paper)}
+  .stage-overlay.hidden{opacity:0;pointer-events:none}
+  .stage-overlay .panel{max-width:480px}
+  .stage-overlay .eyebrow{display:block;margin-bottom:14px}
+  .stage-overlay h2{font-size:clamp(28px,4vw,44px);margin-bottom:.4em}
+  .stage-overlay p{color:var(--ink-soft);margin-bottom:1.4em}
+  .sense-line{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--accent);min-height:1.4em}
+
+  .spinner{width:40px;height:40px;margin:0 auto 26px;border-radius:50%;
+    border:3px solid var(--line);border-top-color:var(--accent);animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr" class="solid">
+  <div class="wrap nav">
+    <a href="index.html" class="brand"><svg class="mark" aria-hidden="true"><use href="../icons/logo.svg#mark"/></svg><span class="brand-text">Source de la <i>Tranquillité</i><small>Fa Fon la Valley</small></span></a>
+    <nav class="nav-links" id="menu" data-fullscreen="Plein écran" data-fullscreen-exit="Quitter le plein écran" data-fullscreen-unavailable="Plein écran indisponible">
+      <a href="therapies.html">Soins</a>
+      <a href="stays.html">Séjours</a>
+      <a href="experience.html" class="active">Vallée en 3D</a>
+      <a href="gift.html">Offrir</a>
+      <a href="opportunity.html">Investisseurs</a>
+      <a href="../en/experience.html" class="lang-switch" hreflang="en" lang="en" data-language="en">English</a>
+      <a href="book.html" class="btn btn-primary">Réserver</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<div class="stage" id="stage" data-build-url="../experience/index.html" data-language="fr" data-frame-title="Source de la Tranquillité — vallée interactive en 3D">
+  <div class="stage-overlay" id="overlay">
+    <div class="panel">
+      <span class="eyebrow">La vallée interactive</span>
+      <div id="loaderView">
+        <div class="spinner"></div>
+        <h2>Entrée dans la vallée</h2>
+        <p class="sense-line" id="senseLine">Écoutez l'eau…</p>
+      </div>
+      <div id="errorView" hidden>
+        <h2>La vallée prend son temps</h2>
+        <p>La 3D met du temps à démarrer ou n'est pas disponible pour le moment. Vous pouvez l'ouvrir directement, ou découvrir le parcours en 2D en attendant.</p>
+        <p><a class="btn btn-primary" id="openDirect" href="#" target="_blank" rel="noopener">Ouvrir la vallée en 3D</a> &nbsp; <a class="btn btn-ghost" href="journey.html">Parcours en 2D</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg class="mark" aria-hidden="true"><use href="../icons/logo.svg#mark"/></svg><span class="brand-text">Source de la <i>Tranquillité</i></span></span>
+    <span>Loin de tout. La paix, tout simplement.</span>
+    <nav class="footer-links"><a href="contact.html">Contact</a><a href="legal.html">Mentions légales</a><a href="privacy.html">Confidentialité</a></nav>
+    <span>&copy; 2026 &mdash; Fa Fon la Valley</span>
+  </div>
+</footer>
+
+<script src="../app.js"></script>
+<script type="application/json" id="senseLines">["Écoutez l'eau…","Goûtez le jardin…","Sentez la terre tiède…","Respirez la brume du matin…","Regardez bouger les feuillages…"]</script>
+<script src="../experience-page.js"></script>
+</body>
+</html>
