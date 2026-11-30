@@ -11291,6 +11291,7 @@ var catalogue_default = {
     until: "19:00"
   },
   rules: {
+    bookingsOpen: false,
     unconfirmedHoldMinutes: 30,
     reminderHoursBefore: 24,
     voucherValidityMonths: 12
@@ -11318,6 +11319,7 @@ function validateCatalogue(c) {
     [stay.minNights >= 1 && stay.maxNights >= stay.minNights && stay.maxPersons >= 1, "stay: nights and persons"],
     [TIME.test(stay.checkInTime) && TIME.test(stay.checkOutTime), "stay: check-in / check-out HH:MM"],
     [positive(homeVisit.persons) && positive(homeVisit.priceEur) && TIME.test(homeVisit.from) && TIME.test(homeVisit.until), "homeVisit"],
+    [typeof rules.bookingsOpen === "boolean", "rules: bookingsOpen must be true or false"],
     [positive(rules.unconfirmedHoldMinutes) && positive(rules.reminderHoursBefore) && positive(rules.voucherValidityMonths), "rules"]
   ];
   const failed = problems.find(([ok]) => !ok);
@@ -11887,6 +11889,7 @@ function apiRoutes({ db, mailer, config, now = Date.now, version }) {
     "GET /api/catalogue": () => {
       const { sessions, stay, homeVisit } = catalogue;
       return { json: {
+        open: catalogue.rules.bookingsOpen,
         window: bookingWindow(catalogue, now()),
         sessions: { durationMinutes: sessions.durationMinutes, priceEur: sessions.priceEur, therapies: sessions.therapies },
         stay: {
@@ -11910,6 +11913,7 @@ function apiRoutes({ db, mailer, config, now = Date.now, version }) {
     },
     "POST /api/bookings": async ({ body, headers }) => {
       if (body?.[HONEYPOT_FIELD]) return { status: 202, json: { ok: true } };
+      if (!catalogue.rules.bookingsOpen) throw new HttpError(503, "Online booking is closed");
       limit(headers, now());
       const { booking, token } = createBooking(db, catalogue, body ?? {}, now());
       const language = LANGUAGES.includes(booking.language) ? booking.language : LANGUAGES[0];

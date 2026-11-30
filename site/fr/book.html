@@ -57,7 +57,7 @@
       <div class="m"><div class="k">02</div><h4>Votre e-mail</h4><p>Cliquez sur le lien reçu par e-mail pour confirmer votre demande.</p></div>
       <div class="m"><div class="k">03</div><h4>Rose confirme</h4><p>Rose confirme votre réservation par e-mail, et vous recevez un rappel avant votre venue.</p></div>
     </div>
-    <form id="bookingForm" class="booking-form" novalidate data-api="../api/" data-lang="fr">
+    <form id="bookingForm" class="booking-form" hidden novalidate data-api="../api/" data-lang="fr">
       <fieldset class="booking-kinds">
         <legend>Que souhaitez-vous ?</legend>
         <label><input type="radio" name="kind" value="session" checked> Une séance</label>
@@ -100,6 +100,12 @@
       <p class="booking-note">Aucun paiement en ligne. Vous recevrez un e-mail pour confirmer votre demande, puis Rose vous appellera.</p>
     </form>
 
+    <div class="placeholder-panel" id="bookingClosed" hidden>
+      <h2>La réservation en ligne ouvre bientôt</h2>
+      <p>En attendant, appelez ou écrivez à Rose : elle organise votre séance ou votre séjour avec vous.</p>
+      <p><a class="text-link" href="tel:+33769034403">07 69 03 44 03</a><br><a class="text-link" href="mailto:quintessenceproject.org@gmail.com">quintessenceproject.org@gmail.com</a></p>
+    </div>
+
     <div class="placeholder-panel" id="bookingDone" hidden>
       <h2>Vérifiez vos e-mails</h2>
       <p id="bookingDoneText"></p>
@@ -117,7 +123,7 @@
 </footer>
 
 <script src="../app.js"></script>
-<script type="application/json" id="bookingText">{"kindTitle":"Que souhaitez-vous ?","kindSession":"Une séance","kindStay":"Un séjour en bungalow","kindHome":"Une séance à domicile","therapy":"Soin","day":"Jour","time":"Heure","arrival":"Arrivée","nights":"Nuits","persons":"Personnes","homeDate":"Date souhaitée","address":"Adresse","phone":"Téléphone","therapies":{"massage":"Massothérapie","tre":"Thérapie somatique (TRE)","hypnotherapy":"Hypnothérapie","ifs":"Thérapie IFS","nutrition":"Diététique et nutrition"},"nightWord":"nuit","nightsWord":"nuits","peopleWord":"personnes","send":"Envoyer ma demande","sending":"Envoi…","note":"Aucun paiement en ligne. Vous recevrez un e-mail pour confirmer votre demande, puis Rose vous appellera.","nothingFree":"Plus rien de libre pour le moment.","pickDayFirst":"Choisissez d'abord un jour.","missingContact":"Indiquez votre nom, votre e-mail et votre téléphone.","missingTime":"Choisissez un jour et une heure.","missingArrival":"Choisissez votre jour d'arrivée.","missingHome":"Indiquez la date et l'adresse.","taken":"Ce créneau vient d'être pris : choisissez-en un autre.","tooMany":"Trop de demandes : réessayez dans une heure.","failed":"L'envoi n'a pas marché. Réessayez, ou écrivez à Rose depuis la page contact.","offline":"La réservation en ligne est indisponible pour le moment. Écrivez à Rose depuis la page contact.","doneTitle":"Vérifiez vos e-mails","doneText":"Nous avons envoyé un lien à {email}. Ouvrez-le dans les {minutes} minutes pour confirmer votre demande ; Rose vous appellera ensuite."}</script>
+<script type="application/json" id="bookingText">{"kindTitle":"Que souhaitez-vous ?","kindSession":"Une séance","kindStay":"Un séjour en bungalow","kindHome":"Une séance à domicile","therapy":"Soin","day":"Jour","time":"Heure","arrival":"Arrivée","nights":"Nuits","persons":"Personnes","homeDate":"Date souhaitée","address":"Adresse","phone":"Téléphone","therapies":{"massage":"Massothérapie","tre":"Thérapie somatique (TRE)","hypnotherapy":"Hypnothérapie","ifs":"Thérapie IFS","nutrition":"Diététique et nutrition"},"nightWord":"nuit","nightsWord":"nuits","peopleWord":"personnes","send":"Envoyer ma demande","sending":"Envoi…","note":"Aucun paiement en ligne. Vous recevrez un e-mail pour confirmer votre demande, puis Rose vous appellera.","nothingFree":"Plus rien de libre pour le moment.","pickDayFirst":"Choisissez d'abord un jour.","missingContact":"Indiquez votre nom, votre e-mail et votre téléphone.","missingTime":"Choisissez un jour et une heure.","missingArrival":"Choisissez votre jour d'arrivée.","missingHome":"Indiquez la date et l'adresse.","taken":"Ce créneau vient d'être pris : choisissez-en un autre.","tooMany":"Trop de demandes : réessayez dans une heure.","failed":"L'envoi n'a pas marché. Réessayez, ou écrivez à Rose depuis la page contact.","closedTitle":"La réservation en ligne ouvre bientôt","closedText":"En attendant, appelez ou écrivez à Rose : elle organise votre séance ou votre séjour avec vous.","offline":"La réservation en ligne est indisponible pour le moment. Écrivez à Rose depuis la page contact.","doneTitle":"Vérifiez vos e-mails","doneText":"Nous avons envoyé un lien à {email}. Ouvrez-le dans les {minutes} minutes pour confirmer votre demande ; Rose vous appellera ensuite."}</script>
 <script src="../book.js"></script>
 </body>
 </html>

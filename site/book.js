@@ -125,10 +125,16 @@
     try {
       state.catalogue = await get("catalogue");
     } catch {
+      form.hidden = false;
       say(text.offline, true);
       $("bookingSubmit").disabled = true;
       return;
     }
+    if (!state.catalogue.open) {
+      $("bookingClosed").hidden = false;
+      return;
+    }
+    form.hidden = false;
     const { sessions, stay, window } = state.catalogue;
     options($("therapy"), sessions.therapies, (id) => text.therapies[id] ?? id);
     options($("nights"), range(stay.minNights, stay.maxNights), (n) => `${n} ${n > 1 ? text.nightsWord : text.nightWord}`);
