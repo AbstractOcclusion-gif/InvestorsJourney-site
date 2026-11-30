@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirmation — Source de la Tranquillité — Fa Fon la Valley</title>
+<meta name="description" content="Confirmation de votre demande de réservation.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tarotmaster.fr/rose/fr/confirm.html">
+<link rel="alternate" hreflang="fr" href="https://tarotmaster.fr/rose/fr/confirm.html">
+<link rel="alternate" hreflang="en" href="https://tarotmaster.fr/rose/en/confirm.html">
+<link rel="icon" href="../icons/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Source de la Tranquillité — Fa Fon la Valley">
+<meta property="og:title" content="Confirmation — Source de la Tranquillité — Fa Fon la Valley">
+<meta property="og:description" content="Confirmation de votre demande de réservation.">
+<meta property="og:url" content="https://tarotmaster.fr/rose/fr/confirm.html">
+<meta property="og:image" content="https://tarotmaster.fr/rose/images/house.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+
+</head>
+<body>
+
+<header id="hdr" class="solid">
+  <div class="wrap nav">
+    <a href="index.html" class="brand"><svg class="mark" aria-hidden="true"><use href="../icons/logo.svg#mark"/></svg><span class="brand-text">Source de la <i>Tranquillité</i><small>Fa Fon la Valley</small></span></a>
+    <nav class="nav-links" id="menu" data-fullscreen="Plein écran" data-fullscreen-exit="Quitter le plein écran" data-fullscreen-unavailable="Plein écran indisponible">
+      <a href="therapies.html">Soins</a>
+      <a href="stays.html">Séjours</a>
+      <a href="experience.html">Vallée en 3D</a>
+      <a href="gift.html">Offrir</a>
+      <a href="opportunity.html">Investisseurs</a>
+      <a href="../en/confirm.html" class="lang-switch" hreflang="en" lang="en" data-language="en">English</a>
+      <a href="book.html" class="btn btn-primary">Réserver</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<div class="subhero">
+  <div class="wrap">
+    <span class="eyebrow">Réservation</span>
+    <h1 id="confirmTitle">Confirmation en cours…</h1>
+    <p id="confirmText">Un instant.</p>
+    <p><a class="btn btn-primary" id="confirmAgain" href="book.html" hidden>Faire une nouvelle demande</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg class="mark" aria-hidden="true"><use href="../icons/logo.svg#mark"/></svg><span class="brand-text">Source de la <i>Tranquillité</i></span></span>
+    <span>Loin de tout. La paix, tout simplement.</span>
+    <nav class="footer-links"><a href="contact.html">Contact</a><a href="legal.html">Mentions légales</a><a href="privacy.html">Confidentialité</a></nav>
+    <span>&copy; 2026 &mdash; Fa Fon la Valley</span>
+  </div>
+</footer>
+
+<script src="../app.js"></script>
+<script type="application/json" id="confirmMessages">{"ok":{"title":"Demande confirmée","text":"Merci ! Rose vous appellera pour la valider avec vous, puis vous recevrez un e-mail."},"expired":{"title":"Lien expiré","text":"Ce lien n'est plus valable : le créneau a été libéré. Vous pouvez refaire une demande."},"unknown":{"title":"Lien inconnu","text":"Ce lien n'est pas reconnu. Vérifiez qu'il est complet, ou refaites une demande."},"failed":{"title":"Confirmation impossible","text":"La confirmation n'a pas marché. Réessayez dans un instant."}}</script>
+<script>
+  // Confirms the request whose code is in the email link (?token=…), then says what happens next.
+  (function () {
+    "use strict";
+    const states = JSON.parse(document.getElementById("confirmMessages").textContent);
+    const show = (state) => {
+      document.getElementById("confirmTitle").textContent = states[state].title;
+      document.getElementById("confirmText").textContent = states[state].text;
+      document.getElementById("confirmAgain").hidden = state === "ok";
+    };
+    const token = new URLSearchParams(location.search).get("token");
+    if (!token) return show("unknown");
+    const outcome = { 200: "ok", 404: "unknown", 410: "expired" };
+    fetch(new URL("../api/bookings/confirm", location.href), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token }) })
+      .then((response) => show(outcome[response.status] ?? "failed"), () => show("failed"));
+  })();
+</script>
+</body>
+</html>

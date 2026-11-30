@@ -836,13 +836,13 @@ var require_shared = __commonJS({
       });
       return response;
     };
-    module.exports.callbackPromise = (resolve, reject) => function() {
+    module.exports.callbackPromise = (resolve2, reject) => function() {
       let args = Array.from(arguments);
       let err = args.shift();
       if (err) {
         reject(err);
       } else {
-        resolve(...args);
+        resolve2(...args);
       }
     };
     module.exports.parseDataURI = (uri) => {
@@ -890,8 +890,8 @@ var require_shared = __commonJS({
     module.exports.resolveContent = (data, key, callback) => {
       let promise;
       if (!callback) {
-        promise = new Promise((resolve, reject) => {
-          callback = module.exports.callbackPromise(resolve, reject);
+        promise = new Promise((resolve2, reject) => {
+          callback = module.exports.callbackPromise(resolve2, reject);
         });
       }
       let content = data && data[key] && data[key].content || data[key];
@@ -4751,8 +4751,8 @@ var require_mime_node = __commonJS({
       build(callback) {
         let promise;
         if (!callback) {
-          promise = new Promise((resolve, reject) => {
-            callback = shared.callbackPromise(resolve, reject);
+          promise = new Promise((resolve2, reject) => {
+            callback = shared.callbackPromise(resolve2, reject);
           });
         }
         let stream = this.createReadStream();
@@ -5627,16 +5627,16 @@ var require_mail_composer = __commonJS({
        * @returns {Array} An array of alternative elements. Includes the `text` and `html` values as well
        */
       getAlternatives() {
-        let alternatives = [], text, html, watchHtml, amp, icalEvent, eventObject;
+        let alternatives = [], text2, html, watchHtml, amp, icalEvent, eventObject;
         if (this.mail.text) {
           if (typeof this.mail.text === "object" && (this.mail.text.content || this.mail.text.path || this.mail.text.href || this.mail.text.raw)) {
-            text = this.mail.text;
+            text2 = this.mail.text;
           } else {
-            text = {
+            text2 = {
               content: this.mail.text
             };
           }
-          text.contentType = "text/plain; charset=utf-8";
+          text2.contentType = "text/plain; charset=utf-8";
         }
         if (this.mail.watchHtml) {
           if (typeof this.mail.watchHtml === "object" && (this.mail.watchHtml.content || this.mail.watchHtml.path || this.mail.watchHtml.href || this.mail.watchHtml.raw)) {
@@ -5689,7 +5689,7 @@ var require_mail_composer = __commonJS({
           }
           html.contentType = "text/html; charset=utf-8";
         }
-        [].concat(text || []).concat(watchHtml || []).concat(amp || []).concat(html || []).concat(eventObject || []).concat(this.mail.alternatives || []).forEach((alternative) => {
+        [].concat(text2 || []).concat(watchHtml || []).concat(amp || []).concat(html || []).concat(eventObject || []).concat(this.mail.alternatives || []).forEach((alternative) => {
           let data;
           if (/^data:/i.test(alternative.path || alternative.href)) {
             alternative = this._processDataUrl(alternative);
@@ -6911,8 +6911,8 @@ var require_mailer = __commonJS({
       sendMail(data, callback = null) {
         let promise;
         if (!callback) {
-          promise = new Promise((resolve, reject) => {
-            callback = shared.callbackPromise(resolve, reject);
+          promise = new Promise((resolve2, reject) => {
+            callback = shared.callbackPromise(resolve2, reject);
           });
         }
         if (typeof this.getSocket === "function") {
@@ -7553,7 +7553,7 @@ var require_smtp_connection = __commonJS({
           let handler = this.customAuth.get(this._authMethod);
           let lastResponse;
           let returned = false;
-          let resolve = () => {
+          let resolve2 = () => {
             if (returned) {
               return;
             }
@@ -7587,8 +7587,8 @@ var require_smtp_connection = __commonJS({
             sendCommand: (cmd, done) => {
               let promise;
               if (!done) {
-                promise = new Promise((resolve2, reject2) => {
-                  done = shared.callbackPromise(resolve2, reject2);
+                promise = new Promise((resolve3, reject2) => {
+                  done = shared.callbackPromise(resolve3, reject2);
                 });
               }
               this._responseActions.push((str) => {
@@ -7613,11 +7613,11 @@ var require_smtp_connection = __commonJS({
               setImmediate(() => this._sendCommand(cmd));
               return promise;
             },
-            resolve,
+            resolve: resolve2,
             reject
           });
           if (handlerResponse && typeof handlerResponse.catch === "function") {
-            handlerResponse.then(resolve).catch(reject);
+            handlerResponse.then(resolve2).catch(reject);
           }
           return;
         }
@@ -10009,8 +10009,8 @@ var require_smtp_pool = __commonJS({
       verify(callback) {
         let promise;
         if (!callback) {
-          promise = new Promise((resolve, reject) => {
-            callback = shared.callbackPromise(resolve, reject);
+          promise = new Promise((resolve2, reject) => {
+            callback = shared.callbackPromise(resolve2, reject);
           });
         }
         let auth = new PoolResource(this).auth;
@@ -10358,8 +10358,8 @@ var require_smtp_transport = __commonJS({
       verify(callback) {
         let promise;
         if (!callback) {
-          promise = new Promise((resolve, reject) => {
-            callback = shared.callbackPromise(resolve, reject);
+          promise = new Promise((resolve2, reject) => {
+            callback = shared.callbackPromise(resolve2, reject);
           });
         }
         this.getSocket(this.options, (err, socketOptions) => {
@@ -11073,8 +11073,8 @@ var require_ses_transport = __commonJS({
           Destinations: ["invalid@invalid"]
         };
         if (!callback) {
-          promise = new Promise((resolve, reject) => {
-            callback = shared.callbackPromise(resolve, reject);
+          promise = new Promise((resolve2, reject) => {
+            callback = shared.callbackPromise(resolve2, reject);
           });
         }
         const cb = (err) => {
@@ -11153,8 +11153,8 @@ var require_nodemailer = __commonJS({
         apiUrl = false;
       }
       if (!callback) {
-        promise = new Promise((resolve, reject) => {
-          callback = shared.callbackPromise(resolve, reject);
+        promise = new Promise((resolve2, reject) => {
+          callback = shared.callbackPromise(resolve2, reject);
         });
       }
       if (ETHEREAL_CACHE && testAccount) {
@@ -11501,27 +11501,390 @@ async function readJson(request) {
   }
 }
 
-// src/main.js
-var SERVER_VERSION = "0.1.0";
-function buildServer(config, log = console) {
-  const db = openDatabase(config.dataDir);
-  const mailer = createMailer(config, log);
-  const routes = {
-    "GET /api/health": () => ({
-      json: { ok: true, version: SERVER_VERSION, mail: mailer.mode, schema: db.prepare("PRAGMA user_version").get().user_version }
-    })
+// src/slots.js
+var minutes = (time) => {
+  const [h, m] = time.split(":").map(Number);
+  return h * 60 + m;
+};
+function sessionStartsOn(sessions, isoWeekday2) {
+  const hours = sessions.openingHours[String(isoWeekday2)];
+  if (!hours) return [];
+  const [open, close] = hours.map(minutes);
+  return sessions.startTimes.filter((start) => minutes(start) >= open && minutes(start) + sessions.durationMinutes <= close);
+}
+
+// src/time.js
+var DAY_MS = 24 * 60 * 60 * 1e3;
+var DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+function offsetAt(instantMs, timeZone) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  }).formatToParts(new Date(instantMs)).map(({ type, value }) => [type, value]));
+  const asUtc = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour), Number(parts.minute), Number(parts.second));
+  return asUtc - Math.floor(instantMs / 1e3) * 1e3;
+}
+function isDate(text2) {
+  const match = DATE.exec(text2 ?? "");
+  if (!match) return false;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return date.toISOString().startsWith(text2);
+}
+function zonedToUtc(date, time, timeZone) {
+  const [y, m, d] = date.split("-").map(Number), [h, mi] = time.split(":").map(Number);
+  const guess = Date.UTC(y, m - 1, d, h, mi);
+  const first = guess - offsetAt(guess, timeZone);
+  return guess - offsetAt(first, timeZone);
+}
+function localDate(instantMs, timeZone) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(instantMs));
+}
+function isoWeekday(date) {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay() || 7;
+}
+function addDays(date, days) {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d) + days * DAY_MS).toISOString().slice(0, 10);
+}
+var iso = (ms) => new Date(ms).toISOString();
+
+// src/availability.js
+var HOUR_MS = 60 * 60 * 1e3;
+var MINUTE_MS = 60 * 1e3;
+var MAX_RANGE_DAYS = 62;
+var BLOCKING = "(status IN ('pending', 'approved') OR (status = 'unconfirmed' AND hold_until > :now))";
+function overlapping(db, kind, startMs, endMs, nowMs, bungalow = null) {
+  return db.prepare(`SELECT id, bungalow FROM bookings WHERE kind = :kind AND ${BLOCKING}
+    AND starts_at < :end AND ends_at > :start ${bungalow ? "AND bungalow = :bungalow" : ""}`).all({ kind, now: iso(nowMs), start: iso(startMs), end: iso(endMs), ...bungalow ? { bungalow } : {} });
+}
+function bookingWindow(catalogue, nowMs) {
+  const { timezone, sessions } = catalogue;
+  return { first: localDate(nowMs + sessions.minNoticeHours * HOUR_MS, timezone), last: addDays(localDate(nowMs, timezone), sessions.bookAheadDays) };
+}
+function sessionAvailability(db, catalogue, fromDate, days, nowMs) {
+  const { timezone, sessions } = catalogue;
+  const { first, last } = bookingWindow(catalogue, nowMs);
+  const earliest = nowMs + sessions.minNoticeHours * HOUR_MS;
+  const result = [];
+  for (let k = 0; k < Math.min(days, MAX_RANGE_DAYS); k++) {
+    const date = addDays(fromDate, k);
+    if (date < first || date > last) continue;
+    const starts = sessionStartsOn(sessions, isoWeekday(date)).filter((start) => {
+      const startMs = zonedToUtc(date, start, timezone);
+      return startMs >= earliest && !overlapping(db, "session", startMs, startMs + sessions.durationMinutes * MINUTE_MS, nowMs).length;
+    });
+    if (starts.length) result.push({ date, starts });
+  }
+  return result;
+}
+function stayTimes(catalogue, arrival, nights) {
+  const { timezone, stay } = catalogue;
+  return { startMs: zonedToUtc(arrival, stay.checkInTime, timezone), endMs: zonedToUtc(addDays(arrival, nights), stay.checkOutTime, timezone) };
+}
+function freeBungalows(db, catalogue, arrival, nights, nowMs) {
+  const { startMs, endMs } = stayTimes(catalogue, arrival, nights);
+  const taken = new Set(overlapping(db, "stay", startMs, endMs, nowMs).map((booking) => booking.bungalow));
+  return catalogue.stay.bungalows.filter((bungalow) => !taken.has(bungalow));
+}
+function stayAvailability(db, catalogue, fromDate, days, nowMs) {
+  const { first, last } = bookingWindow(catalogue, nowMs);
+  const result = [];
+  for (let k = 0; k < Math.min(days, MAX_RANGE_DAYS); k++) {
+    const date = addDays(fromDate, k);
+    if (date < first || date > last) continue;
+    result.push({ date, free: freeBungalows(db, catalogue, date, 1, nowMs).length });
+  }
+  return result;
+}
+
+// src/bookings.js
+import { randomBytes, randomUUID } from "node:crypto";
+var MINUTE_MS2 = 60 * 1e3;
+var TOKEN_BYTES = 24;
+var LANGUAGES = Object.freeze(["fr", "en"]);
+var LIMITS = Object.freeze({ name: [2, 100], email: [5, 200], phone: [6, 30], message: [0, 1e3], address: [5, 300] });
+var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+var PHONE = /^[+0-9 ().-]+$/;
+function text(input, field, { required = true } = {}) {
+  const value = typeof input[field] === "string" ? input[field].trim() : "";
+  const [min, max] = LIMITS[field];
+  if (!value && !required) return null;
+  if (value.length < min || value.length > max) throw new HttpError(400, `Invalid ${field}`);
+  return value;
+}
+function contact(input) {
+  const email = text(input, "email").toLowerCase();
+  const phone = text(input, "phone");
+  if (!EMAIL.test(email)) throw new HttpError(400, "Invalid email");
+  if (!PHONE.test(phone)) throw new HttpError(400, "Invalid phone");
+  const language = LANGUAGES.includes(input.language) ? input.language : LANGUAGES[0];
+  return { name: text(input, "name"), email, phone, message: text(input, "message", { required: false }), language };
+}
+function inWindow(catalogue, date, nowMs) {
+  const { first, last } = bookingWindow(catalogue, nowMs);
+  if (!isDate(date) || date < first || date > last) throw new HttpError(400, "Date not bookable");
+}
+function resolve(db, catalogue, input, nowMs) {
+  const { timezone, sessions, stay, homeVisit } = catalogue;
+  inWindow(catalogue, input.date, nowMs);
+  if (input.kind === "session") {
+    if (!sessions.therapies.includes(input.therapy)) throw new HttpError(400, "Invalid therapy");
+    if (!sessionStartsOn(sessions, isoWeekday(input.date)).includes(input.start)) throw new HttpError(400, "Not a session time");
+    const startMs = zonedToUtc(input.date, input.start, timezone), endMs = startMs + sessions.durationMinutes * MINUTE_MS2;
+    if (startMs < nowMs + sessions.minNoticeHours * 60 * MINUTE_MS2) throw new HttpError(400, "Too soon");
+    if (overlapping(db, "session", startMs, endMs, nowMs).length) throw new HttpError(409, "Slot taken");
+    return { kind: "session", startMs, endMs, therapy: input.therapy, persons: 1, priceEur: sessions.priceEur };
+  }
+  if (input.kind === "stay") {
+    const nights = Number(input.nights), persons = Number(input.persons);
+    if (!Number.isInteger(nights) || nights < stay.minNights || nights > stay.maxNights) throw new HttpError(400, "Invalid nights");
+    if (!Number.isInteger(persons) || persons < 1 || persons > stay.maxPersons) throw new HttpError(400, "Invalid persons");
+    const [bungalow] = freeBungalows(db, catalogue, input.date, nights, nowMs);
+    if (!bungalow) throw new HttpError(409, "No bungalow free");
+    const { startMs, endMs } = stayTimes(catalogue, input.date, nights);
+    return { kind: "stay", startMs, endMs, bungalow, persons, priceEur: stayPrice(stay, nights, persons) };
+  }
+  if (input.kind === "home") {
+    return {
+      kind: "home",
+      address: text(input, "address"),
+      persons: homeVisit.persons,
+      priceEur: homeVisit.priceEur,
+      startMs: zonedToUtc(input.date, homeVisit.from, timezone),
+      endMs: zonedToUtc(input.date, homeVisit.until, timezone)
+    };
+  }
+  throw new HttpError(400, "Invalid kind");
+}
+var stayPrice = (stay, nights, persons) => nights * (stay.pricePerNightEur + (persons - 1) * stay.extraPersonPerNightEur);
+function createBooking(db, catalogue, input, nowMs) {
+  const guest = contact(input);
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const want = resolve(db, catalogue, input, nowMs);
+    const token = randomBytes(TOKEN_BYTES).toString("base64url");
+    const booking = {
+      id: randomUUID(),
+      kind: want.kind,
+      status: "unconfirmed",
+      starts_at: iso(want.startMs),
+      ends_at: iso(want.endMs),
+      therapy: want.therapy ?? null,
+      bungalow: want.bungalow ?? null,
+      persons: want.persons,
+      price_eur: want.priceEur,
+      ...guest,
+      address: want.address ?? null,
+      confirm_token: token,
+      hold_until: iso(nowMs + catalogue.rules.unconfirmedHoldMinutes * MINUTE_MS2),
+      created_at: iso(nowMs),
+      updated_at: iso(nowMs)
+    };
+    db.prepare(`INSERT INTO bookings (id, kind, status, starts_at, ends_at, therapy, bungalow, persons, price_eur, name, email, phone,
+      address, message, language, confirm_token, hold_until, created_at, updated_at) VALUES (:id, :kind, :status, :starts_at, :ends_at,
+      :therapy, :bungalow, :persons, :price_eur, :name, :email, :phone, :address, :message, :language, :confirm_token, :hold_until,
+      :created_at, :updated_at)`).run(booking);
+    db.exec("COMMIT");
+    return { booking, token };
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
+}
+function confirmBooking(db, token, nowMs) {
+  const booking = db.prepare("SELECT * FROM bookings WHERE confirm_token = ?").get(String(token ?? ""));
+  if (!booking) throw new HttpError(404, "Unknown link");
+  if (booking.status === "pending" || booking.status === "approved") return { booking, already: true };
+  if (booking.status !== "unconfirmed" || booking.hold_until <= iso(nowMs)) throw new HttpError(410, "Link expired");
+  db.prepare("UPDATE bookings SET status = 'pending', hold_until = NULL, updated_at = ? WHERE id = ?").run(iso(nowMs), booking.id);
+  return { booking: { ...booking, status: "pending" }, already: false };
+}
+function expireHolds(db, nowMs) {
+  return Number(db.prepare("UPDATE bookings SET status = 'expired', updated_at = :now WHERE status = 'unconfirmed' AND hold_until <= :now").run({ now: iso(nowMs) }).changes);
+}
+
+// src/emails.js
+var THERAPIES = Object.freeze({
+  fr: { massage: "Massoth\xE9rapie", tre: "Th\xE9rapie somatique (TRE)", hypnotherapy: "Hypnoth\xE9rapie", ifs: "Th\xE9rapie IFS", nutrition: "Di\xE9t\xE9tique et nutrition" },
+  en: { massage: "Massage therapy", tre: "Somatic therapy (TRE)", hypnotherapy: "Hypnotherapy", ifs: "IFS therapy", nutrition: "Dietetics and nutrition" }
+});
+var LOCALES = Object.freeze({ fr: "fr-FR", en: "en-GB" });
+var SIGNATURE = Object.freeze({ fr: "Rose \u2014 Source de la Tranquillit\xE9", en: "Rose \u2014 Source de la Tranquillit\xE9" });
+var when = (iso2, language, timeZone, withTime = true) => new Intl.DateTimeFormat(LOCALES[language], {
+  timeZone,
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  ...withTime ? { hour: "2-digit", minute: "2-digit" } : {}
+}).format(new Date(iso2));
+function describe(booking, language, timeZone) {
+  const fr = language === "fr";
+  const price = `${booking.price_eur} \u20AC`;
+  if (booking.kind === "session") return `${THERAPIES[language][booking.therapy]} \u2014 ${when(booking.starts_at, language, timeZone)} (2 h) \u2014 ${price}`;
+  if (booking.kind === "stay") {
+    const nights = Math.round((Date.parse(booking.ends_at) - Date.parse(booking.starts_at)) / 864e5);
+    const people = fr ? `${booking.persons} personne${booking.persons > 1 ? "s" : ""}` : `${booking.persons} ${booking.persons > 1 ? "people" : "person"}`;
+    return `${fr ? "S\xE9jour" : "Stay"}: ${when(booking.starts_at, language, timeZone, false)}, ${nights} ${fr ? "nuit" : "night"}${nights > 1 ? "s" : ""}, ${people} \u2014 ${price}`;
+  }
+  return `${fr ? "S\xE9ance \xE0 domicile" : "Home visit"}: ${when(booking.starts_at, language, timeZone, false)} \u2014 ${booking.address} \u2014 ${price}`;
+}
+function confirmRequestEmail(booking, confirmUrl, holdMinutes, timeZone) {
+  const fr = booking.language === "fr";
+  return {
+    to: booking.email,
+    subject: fr ? "Confirmez votre demande \u2014 Source de la Tranquillit\xE9" : "Confirm your request \u2014 Source de la Tranquillit\xE9",
+    text: fr ? `Bonjour ${booking.name},
+
+Vous avez demand\xE9 : ${describe(booking, "fr", timeZone)}.
+
+Pour confirmer votre demande, ouvrez ce lien dans les ${holdMinutes} minutes :
+${confirmUrl}
+
+Rose vous appellera ensuite pour en parler. Aucun paiement en ligne.
+Si vous n'\xEAtes pas \xE0 l'origine de cette demande, ignorez ce message.
+
+${SIGNATURE.fr}` : `Hello ${booking.name},
+
+You asked for: ${describe(booking, "en", timeZone)}.
+
+To confirm your request, open this link within ${holdMinutes} minutes:
+${confirmUrl}
+
+Rose will then call you to talk it through. No payment online.
+If you did not make this request, ignore this message.
+
+${SIGNATURE.en}`
   };
-  return { server: createApp(routes, log), db, mailer };
+}
+function requestReceivedEmail(booking, timeZone) {
+  const fr = booking.language === "fr";
+  return {
+    to: booking.email,
+    subject: fr ? "Demande bien re\xE7ue \u2014 Source de la Tranquillit\xE9" : "Request received \u2014 Source de la Tranquillit\xE9",
+    text: fr ? `Bonjour ${booking.name},
+
+Votre demande est confirm\xE9e : ${describe(booking, "fr", timeZone)}.
+Rose vous appellera au ${booking.phone} pour la valider avec vous, puis vous recevrez un e-mail.
+
+${SIGNATURE.fr}` : `Hello ${booking.name},
+
+Your request is confirmed: ${describe(booking, "en", timeZone)}.
+Rose will call you on ${booking.phone} to settle it with you, then you will get an email.
+
+${SIGNATURE.en}`
+  };
+}
+function roseNewRequestEmail(booking, roseEmail, timeZone) {
+  return {
+    to: roseEmail,
+    replyTo: booking.email,
+    subject: `New request: ${booking.name} \u2014 ${booking.kind}`,
+    text: `A guest confirmed a request on the website.
+
+${describe(booking, "en", timeZone)}
+
+Name: ${booking.name}
+Phone: ${booking.phone}
+Email: ${booking.email}
+Language: ${booking.language}${booking.message ? `
+Message: ${booking.message}` : ""}
+
+Call them, then approve or refuse it on your admin page (coming soon). Reply to this email to write to them.`
+  };
+}
+
+// src/routes.js
+var RATE = Object.freeze({ requests: 8, windowMs: 60 * 60 * 1e3 });
+var CONFIRM_PAGE = "confirm.html";
+var HONEYPOT_FIELD = "website";
+function rateLimiter() {
+  const hits = /* @__PURE__ */ new Map();
+  return (headers, nowMs) => {
+    const visitor = String(headers["x-forwarded-for"] ?? "local").split(",")[0].trim();
+    const recent = (hits.get(visitor) ?? []).filter((at) => nowMs - at < RATE.windowMs);
+    if (recent.length >= RATE.requests) throw new HttpError(429, "Too many requests");
+    hits.set(visitor, [...recent, nowMs]);
+  };
+}
+function apiRoutes({ db, mailer, config, now = Date.now, version }) {
+  const { catalogue, publicUrl, roseEmail } = config;
+  const limit = rateLimiter();
+  const timeZone = catalogue.timezone;
+  return {
+    "GET /api/health": () => ({ json: { ok: true, version, mail: mailer.mode, schema: db.prepare("PRAGMA user_version").get().user_version } }),
+    // What the booking form needs: prices, therapies, limits and the bookable window.
+    "GET /api/catalogue": () => {
+      const { sessions, stay, homeVisit } = catalogue;
+      return { json: {
+        window: bookingWindow(catalogue, now()),
+        sessions: { durationMinutes: sessions.durationMinutes, priceEur: sessions.priceEur, therapies: sessions.therapies },
+        stay: {
+          pricePerNightEur: stay.pricePerNightEur,
+          extraPersonPerNightEur: stay.extraPersonPerNightEur,
+          maxPersons: stay.maxPersons,
+          minNights: stay.minNights,
+          maxNights: stay.maxNights,
+          checkInTime: stay.checkInTime,
+          checkOutTime: stay.checkOutTime
+        },
+        homeVisit
+      } };
+    },
+    "GET /api/availability": ({ query }) => {
+      const from = query.get("from"), days = Number(query.get("days") ?? MAX_RANGE_DAYS);
+      if (!isDate(from) || !Number.isInteger(days) || days < 1) throw new HttpError(400, "from=YYYY-MM-DD&days=N");
+      if (query.get("kind") === "session") return { json: { days: sessionAvailability(db, catalogue, from, days, now()) } };
+      if (query.get("kind") === "stay") return { json: { nights: stayAvailability(db, catalogue, from, days, now()) } };
+      throw new HttpError(400, "kind=session|stay");
+    },
+    "POST /api/bookings": async ({ body, headers }) => {
+      if (body?.[HONEYPOT_FIELD]) return { status: 202, json: { ok: true } };
+      limit(headers, now());
+      const { booking, token } = createBooking(db, catalogue, body ?? {}, now());
+      const language = LANGUAGES.includes(booking.language) ? booking.language : LANGUAGES[0];
+      const confirmUrl = new URL(`${language}/${CONFIRM_PAGE}?token=${token}`, publicUrl).href;
+      await mailer.send(confirmRequestEmail(booking, confirmUrl, catalogue.rules.unconfirmedHoldMinutes, timeZone));
+      return { status: 201, json: { ok: true, holdMinutes: catalogue.rules.unconfirmedHoldMinutes } };
+    },
+    "POST /api/bookings/confirm": async ({ body }) => {
+      const { booking, already } = confirmBooking(db, body?.token, now());
+      if (!already) {
+        await mailer.send(requestReceivedEmail(booking, timeZone));
+        if (roseEmail) await mailer.send(roseNewRequestEmail(booking, roseEmail, timeZone));
+      }
+      return { json: { ok: true, kind: booking.kind, status: "pending" } };
+    }
+  };
+}
+
+// src/main.js
+var SERVER_VERSION = "0.2.0";
+var SWEEP_MS = 60 * 1e3;
+function buildServer(config, log = console, { now = Date.now, mailer = createMailer(config, log) } = {}) {
+  const db = openDatabase(config.dataDir);
+  const server = createApp(apiRoutes({ db, mailer, config, now, version: SERVER_VERSION }), log);
+  return { server, db, mailer };
 }
 var isEntry = process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop());
 if (isEntry) {
   const config = loadConfig();
   const { server, db, mailer } = buildServer(config);
+  const sweep = setInterval(() => expireHolds(db, Date.now()), SWEEP_MS);
   server.listen(config.port, "127.0.0.1", () => console.info(`InvestorsJourney server ${SERVER_VERSION} on 127.0.0.1:${config.port} (mail: ${mailer.mode})`));
-  const stop = () => server.close(() => {
-    db.close();
-    process.exit(0);
-  });
+  const stop = () => {
+    clearInterval(sweep);
+    server.close(() => {
+      db.close();
+      process.exit(0);
+    });
+  };
   process.on("SIGTERM", stop);
   process.on("SIGINT", stop);
 }

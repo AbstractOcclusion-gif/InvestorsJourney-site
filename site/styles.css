@@ -258,3 +258,20 @@ footer .brand-text{font-size:22px}
   .sense-card h3,.sense-card p{grid-column:2;margin:0}
 }
 .results-photo{max-width:420px;margin-top:clamp(32px,5vw,56px)}
+
+/* Booking form */
+.booking-form{max-width:640px;margin-top:clamp(40px,6vw,72px)}
+.booking-kinds{border:0;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:10px}
+.booking-kinds legend{font-family:var(--serif);font-size:26px;margin-bottom:14px}
+.booking-kinds label{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;min-height:44px}
+.booking-kinds label:has(input:checked){border-color:var(--accent);background:var(--paper-alt)}
+.field-label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:600}
+.field select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+.field-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 18px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;color:var(--ink-soft);font-size:14px}
+.chip{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.booking-status{min-height:1.4em;color:var(--ink-soft)}
+.booking-status.is-error{color:#a33}
+.booking-note{font-size:13px;color:var(--muted);margin-top:14px}
+.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}

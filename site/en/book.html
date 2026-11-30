@@ -57,10 +57,52 @@
       <div class="m"><div class="k">02</div><h4>Your email</h4><p>Click the link we email you to confirm your request.</p></div>
       <div class="m"><div class="k">03</div><h4>Rose confirms</h4><p>Rose confirms your booking by email, and you get a reminder before you come.</p></div>
     </div>
-    <div class="placeholder-panel reveal">
-      <h2>Online booking opens soon</h2>
-      <p>In the meantime, write to Rose and she will answer you.</p>
-      <a href="contact.html" class="btn btn-primary">Contact</a>
+    <form id="bookingForm" class="booking-form" novalidate data-api="../api/" data-lang="en">
+      <fieldset class="booking-kinds">
+        <legend>What would you like?</legend>
+        <label><input type="radio" name="kind" value="session" checked> A session</label>
+        <label><input type="radio" name="kind" value="stay"> A stay in a bungalow</label>
+        <label><input type="radio" name="kind" value="home"> A session at home</label>
+      </fieldset>
+
+      <div class="booking-part" data-kind="session">
+        <div class="field"><label for="therapy">Therapy</label><select id="therapy" name="therapy"></select></div>
+        <div class="field"><span class="field-label">Day</span><div class="chips" id="sessionDays" role="listbox" aria-label="Day"></div></div>
+        <div class="field"><span class="field-label">Time</span><div class="chips" id="sessionTimes" role="listbox" aria-label="Time"></div></div>
+      </div>
+
+      <div class="booking-part" data-kind="stay" hidden>
+        <div class="field"><span class="field-label">Arrival</span><div class="chips" id="stayDays" role="listbox" aria-label="Arrival"></div></div>
+        <div class="field-row">
+          <div class="field"><label for="nights">Nights</label><select id="nights" name="nights"></select></div>
+          <div class="field"><label for="persons">People</label><select id="persons" name="persons"></select></div>
+        </div>
+      </div>
+
+      <div class="booking-part" data-kind="home" hidden>
+        <div class="field"><label for="homeDate">Preferred date</label><input id="homeDate" name="homeDate" type="date"></div>
+        <div class="field"><label for="address">Address</label><textarea id="address" name="address" rows="2" autocomplete="street-address"></textarea></div>
+      </div>
+
+      <p class="price-line" id="bookingPrice" aria-live="polite"></p>
+
+      <div class="field"><label for="bookName">Name</label><input id="bookName" name="name" autocomplete="name" required></div>
+      <div class="field-row">
+        <div class="field"><label for="bookEmail">Email</label><input id="bookEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="bookPhone">Phone</label><input id="bookPhone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="field"><label for="bookMessage">Message</label><textarea id="bookMessage" name="message" rows="3"></textarea></div>
+      <!-- Hidden from people (CSS), filled by robots: the server then stores nothing. -->
+      <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+      <p class="booking-status" id="bookingStatus" role="status"></p>
+      <button class="btn btn-primary" type="submit" id="bookingSubmit">Send my request</button>
+      <p class="booking-note">No payment online. You will get an email to confirm your request, then Rose will call you.</p>
+    </form>
+
+    <div class="placeholder-panel" id="bookingDone" hidden>
+      <h2>Check your email</h2>
+      <p id="bookingDoneText"></p>
     </div>
   </div>
 </section>
@@ -75,6 +117,7 @@
 </footer>
 
 <script src="../app.js"></script>
-
+<script type="application/json" id="bookingText">{"kindTitle":"What would you like?","kindSession":"A session","kindStay":"A stay in a bungalow","kindHome":"A session at home","therapy":"Therapy","day":"Day","time":"Time","arrival":"Arrival","nights":"Nights","persons":"People","homeDate":"Preferred date","address":"Address","phone":"Phone","therapies":{"massage":"Massage therapy","tre":"Somatic therapy (TRE)","hypnotherapy":"Hypnotherapy","ifs":"IFS therapy","nutrition":"Dietetics and nutrition"},"nightWord":"night","nightsWord":"nights","peopleWord":"people","send":"Send my request","sending":"Sending…","note":"No payment online. You will get an email to confirm your request, then Rose will call you.","nothingFree":"Nothing free for now.","pickDayFirst":"Pick a day first.","missingContact":"Give your name, email and phone.","missingTime":"Pick a day and a time.","missingArrival":"Pick your arrival day.","missingHome":"Give the date and the address.","taken":"That time was just taken: please pick another.","tooMany":"Too many requests: try again in an hour.","failed":"Sending did not work. Try again, or write to Rose from the contact page.","offline":"Online booking is unavailable right now. Write to Rose from the contact page.","doneTitle":"Check your email","doneText":"We sent a link to {email}. Open it within {minutes} minutes to confirm your request; Rose will then call you."}</script>
+<script src="../book.js"></script>
 </body>
 </html>
