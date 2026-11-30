@@ -1,4 +1,4 @@
-# Installs the already built site (site/, pushed from the private InvestorsJourney repo) on the VPS shared with
+# Installs the already built site (site/) and booking server (deploy/server.mjs), pushed from the private InvestorsJourney repo, on the VPS shared with
 # TarotMaster: https://tarotmaster.fr/rose/ until the retreat has its own domain. Secrets: VPS_HOST, VPS_SSH_KEY.
 # This repo is public so its Actions minutes are free; it holds only what visitors download anyway.
 name: Deploy
@@ -34,5 +34,5 @@ jobs:
           ssh-keyscan -T 30 "$VPS_HOST" >> ~/.ssh/known_hosts
           SSH="ssh -i $HOME/.ssh/deploy_key $VPS_USER@$VPS_HOST"
           $SSH 'rm -rf /tmp/investorsjourney-deploy && mkdir -p /tmp/investorsjourney-deploy'
-          scp -i ~/.ssh/deploy_key deploy/install.sh deploy/investorsjourney.caddy deploy/site.tar.gz "$VPS_USER@$VPS_HOST:/tmp/investorsjourney-deploy/"
+          scp -i ~/.ssh/deploy_key deploy/* "$VPS_USER@$VPS_HOST:/tmp/investorsjourney-deploy/"
           $SSH 'sudo bash /tmp/investorsjourney-deploy/install.sh'
