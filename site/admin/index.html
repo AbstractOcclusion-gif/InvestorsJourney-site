@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Rose's bookings — Source de la Tranquillité</title>
+<link rel="icon" href="../icons/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<main class="wrap">
+  <header class="admin-head">
+    <h1>Bookings</h1>
+    <button class="btn btn-ghost" id="logout" type="button" hidden>Log out</button>
+  </header>
+
+  <form id="login" class="admin-card" hidden>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-primary" type="submit">Log in</button>
+  </form>
+
+  <section id="panel" hidden>
+    <nav class="admin-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="requests" aria-selected="true">Requests <span id="requestCount"></span></button>
+      <button type="button" role="tab" data-tab="upcoming" aria-selected="false">Upcoming</button>
+      <button type="button" role="tab" data-tab="days" aria-selected="false">Days</button>
+    </nav>
+    <div data-view="requests"></div>
+    <div data-view="upcoming" hidden></div>
+    <div data-view="days" hidden></div>
+  </section>
+
+  <p class="admin-status" id="status" role="status"></p>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -11332,7 +11332,7 @@ function loadConfig(env = process.env) {
     publicUrl: env.PUBLIC_URL ?? "http://localhost:5173/",
     mailFrom: env.MAIL_FROM ?? smtp?.user ?? "noreply@localhost",
     roseEmail: env.ROSE_EMAIL ?? null,
-    adminPasswordHash: env.ADMIN_PASSWORD_HASH ?? null,
+    adminPassword: env.ADMIN_PASSWORD || null,
     smtp,
     catalogue: validateCatalogue(catalogue_default)
   };
@@ -11391,6 +11391,11 @@ var MIGRATIONS = Object.freeze([
    CREATE TABLE admin_sessions (
      token_hash TEXT PRIMARY KEY,
      expires_at TEXT NOT NULL
+   );`,
+  // 2: days Rose is not available (no session, stay night or home visit can be booked on them).
+  `CREATE TABLE blocked_days (
+     date TEXT PRIMARY KEY,
+     created_at TEXT NOT NULL
    );`
 ]);
 function openDatabase(dataDir) {
@@ -11465,8 +11470,8 @@ function createApp(routes, log = console) {
     return { method, regex, names, handler };
   });
   return createServer(async (request, response) => {
-    const send = (status, json) => {
-      response.writeHead(status, { "content-type": JSON_TYPE, "cache-control": "no-store" });
+    const send = (status, json, headers = {}) => {
+      response.writeHead(status, { "content-type": JSON_TYPE, "cache-control": "no-store", ...headers });
       response.end(JSON.stringify(json));
     };
     try {
@@ -11477,7 +11482,7 @@ function createApp(routes, log = console) {
       const params = Object.fromEntries(route.names.map((name, k) => [name, decodeURIComponent(match[k + 1])]));
       const body = request.method === "GET" ? null : await readJson(request);
       const result = await route.handler({ body, query: url.searchParams, headers: request.headers, params });
-      send(result.status ?? 200, result.json);
+      send(result.status ?? 200, result.json, result.headers);
     } catch (error) {
       if (error instanceof HttpError) return send(error.status, { error: error.message });
       log.error(error);
@@ -11564,6 +11569,7 @@ function overlapping(db, kind, startMs, endMs, nowMs, bungalow = null) {
   return db.prepare(`SELECT id, bungalow FROM bookings WHERE kind = :kind AND ${BLOCKING}
     AND starts_at < :end AND ends_at > :start ${bungalow ? "AND bungalow = :bungalow" : ""}`).all({ kind, now: iso(nowMs), start: iso(startMs), end: iso(endMs), ...bungalow ? { bungalow } : {} });
 }
+var isBlocked = (db, date) => Boolean(db.prepare("SELECT 1 FROM blocked_days WHERE date = ?").get(date));
 function bookingWindow(catalogue, nowMs) {
   const { timezone, sessions } = catalogue;
   return { first: localDate(nowMs + sessions.minNoticeHours * HOUR_MS, timezone), last: addDays(localDate(nowMs, timezone), sessions.bookAheadDays) };
@@ -11575,7 +11581,7 @@ function sessionAvailability(db, catalogue, fromDate, days, nowMs) {
   const result = [];
   for (let k = 0; k < Math.min(days, MAX_RANGE_DAYS); k++) {
     const date = addDays(fromDate, k);
-    if (date < first || date > last) continue;
+    if (date < first || date > last || isBlocked(db, date)) continue;
     const starts = sessionStartsOn(sessions, isoWeekday(date)).filter((start) => {
       const startMs = zonedToUtc(date, start, timezone);
       return startMs >= earliest && !overlapping(db, "session", startMs, startMs + sessions.durationMinutes * MINUTE_MS, nowMs).length;
@@ -11589,6 +11595,7 @@ function stayTimes(catalogue, arrival, nights) {
   return { startMs: zonedToUtc(arrival, stay.checkInTime, timezone), endMs: zonedToUtc(addDays(arrival, nights), stay.checkOutTime, timezone) };
 }
 function freeBungalows(db, catalogue, arrival, nights, nowMs) {
+  for (let night = 0; night < nights; night++) if (isBlocked(db, addDays(arrival, night))) return [];
   const { startMs, endMs } = stayTimes(catalogue, arrival, nights);
   const taken = new Set(overlapping(db, "stay", startMs, endMs, nowMs).map((booking) => booking.bungalow));
   return catalogue.stay.bungalows.filter((bungalow) => !taken.has(bungalow));
@@ -11635,6 +11642,7 @@ function resolve(db, catalogue, input, nowMs) {
   const { timezone, sessions, stay, homeVisit } = catalogue;
   inWindow(catalogue, input.date, nowMs);
   if (input.kind === "session") {
+    if (isBlocked(db, input.date)) throw new HttpError(409, "Day not available");
     if (!sessions.therapies.includes(input.therapy)) throw new HttpError(400, "Invalid therapy");
     if (!sessionStartsOn(sessions, isoWeekday(input.date)).includes(input.start)) throw new HttpError(400, "Not a session time");
     const startMs = zonedToUtc(input.date, input.start, timezone), endMs = startMs + sessions.durationMinutes * MINUTE_MS2;
@@ -11652,6 +11660,7 @@ function resolve(db, catalogue, input, nowMs) {
     return { kind: "stay", startMs, endMs, bungalow, persons, priceEur: stayPrice(stay, nights, persons) };
   }
   if (input.kind === "home") {
+    if (isBlocked(db, input.date)) throw new HttpError(409, "Day not available");
     return {
       kind: "home",
       address: text(input, "address"),
@@ -11705,6 +11714,12 @@ function confirmBooking(db, token, nowMs) {
   if (booking.status !== "unconfirmed" || booking.hold_until <= iso(nowMs)) throw new HttpError(410, "Link expired");
   db.prepare("UPDATE bookings SET status = 'pending', hold_until = NULL, updated_at = ? WHERE id = ?").run(iso(nowMs), booking.id);
   return { booking: { ...booking, status: "pending" }, already: false };
+}
+function dueReminders(db, nowMs, hoursBefore) {
+  const due = db.prepare("SELECT * FROM bookings WHERE status = 'approved' AND reminder_sent = 0 AND starts_at > :now AND starts_at <= :until").all({ now: iso(nowMs), until: iso(nowMs + hoursBefore * 60 * MINUTE_MS2) });
+  const mark = db.prepare("UPDATE bookings SET reminder_sent = 1, updated_at = ? WHERE id = ?");
+  for (const booking of due) mark.run(iso(nowMs), booking.id);
+  return due;
 }
 function expireHolds(db, nowMs) {
   return Number(db.prepare("UPDATE bookings SET status = 'expired', updated_at = :now WHERE status = 'unconfirmed' AND hold_until <= :now").run({ now: iso(nowMs) }).changes);
@@ -11781,6 +11796,55 @@ Rose will call you on ${booking.phone} to settle it with you, then you will get 
 ${SIGNATURE.en}`
   };
 }
+var guestEmail = (booking, subjects, bodies, timeZone) => {
+  const fr = booking.language === "fr";
+  const what = describe(booking, booking.language, timeZone);
+  return {
+    to: booking.email,
+    subject: `${fr ? subjects.fr : subjects.en} \u2014 Source de la Tranquillit\xE9`,
+    text: `${fr ? "Bonjour" : "Hello"} ${booking.name},
+
+${(fr ? bodies.fr : bodies.en).replace("{what}", what)}
+
+${SIGNATURE[fr ? "fr" : "en"]}`
+  };
+};
+var approvedEmail = (booking, timeZone) => guestEmail(
+  booking,
+  { fr: "R\xE9servation confirm\xE9e", en: "Booking confirmed" },
+  {
+    fr: "Rose a confirm\xE9 votre r\xE9servation : {what}.\nAdresse : 2465 route de Malibert, 34360 Babeau-Bouldoux. T\xE9l\xE9phone : 07 69 03 44 03.\nVous recevrez un rappel la veille.",
+    en: "Rose has confirmed your booking: {what}.\nAddress: 2465 route de Malibert, 34360 Babeau-Bouldoux. Phone: +33 7 69 03 44 03.\nYou will get a reminder the day before."
+  },
+  timeZone
+);
+var refusedEmail = (booking, timeZone) => guestEmail(
+  booking,
+  { fr: "Demande non retenue", en: "Request not possible" },
+  {
+    fr: "Rose ne peut malheureusement pas accepter votre demande : {what}.\nN'h\xE9sitez pas \xE0 choisir une autre date sur le site, ou \xE0 l'appeler au 07 69 03 44 03.",
+    en: "Unfortunately Rose cannot take your request: {what}.\nFeel free to pick another date on the website, or call her on +33 7 69 03 44 03."
+  },
+  timeZone
+);
+var cancelledEmail = (booking, timeZone) => guestEmail(
+  booking,
+  { fr: "R\xE9servation annul\xE9e", en: "Booking cancelled" },
+  {
+    fr: "Votre r\xE9servation est annul\xE9e : {what}.\nPour toute question, appelez Rose au 07 69 03 44 03.",
+    en: "Your booking is cancelled: {what}.\nFor any question, call Rose on +33 7 69 03 44 03."
+  },
+  timeZone
+);
+var reminderEmail = (booking, timeZone) => guestEmail(
+  booking,
+  { fr: "\xC0 demain", en: "See you tomorrow" },
+  {
+    fr: "Petit rappel : {what}.\nAdresse : 2465 route de Malibert, 34360 Babeau-Bouldoux. Un emp\xEAchement ? Appelez Rose au 07 69 03 44 03.",
+    en: "A short reminder: {what}.\nAddress: 2465 route de Malibert, 34360 Babeau-Bouldoux. Cannot make it? Call Rose on +33 7 69 03 44 03."
+  },
+  timeZone
+);
 function roseNewRequestEmail(booking, roseEmail, timeZone) {
   return {
     to: roseEmail,
@@ -11796,7 +11860,7 @@ Email: ${booking.email}
 Language: ${booking.language}${booking.message ? `
 Message: ${booking.message}` : ""}
 
-Call them, then approve or refuse it on your admin page (coming soon). Reply to this email to write to them.`
+Call them, then approve or refuse it on your admin page. Reply to this email to write to them.`
   };
 }
 
@@ -11864,19 +11928,127 @@ function apiRoutes({ db, mailer, config, now = Date.now, version }) {
   };
 }
 
+// src/admin.js
+import { createHash, randomBytes as randomBytes2, scryptSync, timingSafeEqual } from "node:crypto";
+var COOKIE = "ij_admin";
+var SESSION_DAYS = 30;
+var DAY_MS2 = 24 * 60 * 60 * 1e3;
+var LOGIN_LOCK = Object.freeze({ failures: 5, windowMs: 15 * 60 * 1e3 });
+var TOKEN_BYTES2 = 32;
+var KEY_BYTES = 32;
+var LIST_PAST_DAYS = 14;
+var LIST_AHEAD_DAYS = 180;
+var sha256 = (text2) => createHash("sha256").update(text2).digest("hex");
+var SALT = randomBytes2(16);
+var derive = (password) => scryptSync(String(password), SALT, KEY_BYTES);
+function cookieToken(headers) {
+  const pair = String(headers.cookie ?? "").split(";").map((part) => part.trim()).find((part) => part.startsWith(`${COOKIE}=`));
+  return pair ? pair.slice(COOKIE.length + 1) : null;
+}
+function adminRoutes({ db, mailer, config, now }) {
+  const { adminPassword, catalogue } = config;
+  const timeZone = catalogue.timezone;
+  const expected = adminPassword ? derive(adminPassword) : null;
+  const failures = /* @__PURE__ */ new Map();
+  function requireAdmin(headers) {
+    const token = cookieToken(headers);
+    const session = token && db.prepare("SELECT expires_at FROM admin_sessions WHERE token_hash = ?").get(sha256(token));
+    if (!session || session.expires_at <= iso(now())) throw new HttpError(401, "Log in");
+  }
+  function booking(id) {
+    const found = db.prepare("SELECT * FROM bookings WHERE id = ?").get(id);
+    if (!found) throw new HttpError(404, "No such booking");
+    return found;
+  }
+  function setStatus(id, from, to) {
+    const found = booking(id);
+    if (!from.includes(found.status)) throw new HttpError(409, `Booking is ${found.status}`);
+    db.prepare("UPDATE bookings SET status = ?, updated_at = ? WHERE id = ?").run(to, iso(now()), id);
+    return { ...found, status: to };
+  }
+  const guarded = (handler) => async (request) => {
+    requireAdmin(request.headers);
+    return handler(request);
+  };
+  return {
+    "POST /api/admin/login": ({ body, headers }) => {
+      if (!expected) throw new HttpError(503, "Admin password not set");
+      const visitor = String(headers["x-forwarded-for"] ?? "local").split(",")[0].trim();
+      const recent = (failures.get(visitor) ?? []).filter((at) => now() - at < LOGIN_LOCK.windowMs);
+      if (recent.length >= LOGIN_LOCK.failures) throw new HttpError(429, "Too many tries: wait 15 minutes");
+      if (!timingSafeEqual(derive(body?.password ?? ""), expected)) {
+        failures.set(visitor, [...recent, now()]);
+        throw new HttpError(401, "Wrong password");
+      }
+      failures.delete(visitor);
+      const token = randomBytes2(TOKEN_BYTES2).toString("base64url");
+      db.prepare("DELETE FROM admin_sessions WHERE expires_at <= ?").run(iso(now()));
+      db.prepare("INSERT INTO admin_sessions (token_hash, expires_at) VALUES (?, ?)").run(sha256(token), iso(now() + SESSION_DAYS * DAY_MS2));
+      const cookie = `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_DAYS * 24 * 60 * 60}`;
+      return { json: { ok: true }, headers: { "set-cookie": cookie } };
+    },
+    "POST /api/admin/logout": ({ headers }) => {
+      const token = cookieToken(headers);
+      if (token) db.prepare("DELETE FROM admin_sessions WHERE token_hash = ?").run(sha256(token));
+      return { json: { ok: true }, headers: { "set-cookie": `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0` } };
+    },
+    "GET /api/admin/bookings": guarded(() => {
+      const from = iso(now() - LIST_PAST_DAYS * DAY_MS2), to = iso(now() + LIST_AHEAD_DAYS * DAY_MS2);
+      const bookings = db.prepare(`SELECT id, kind, status, starts_at, ends_at, therapy, bungalow, persons, price_eur, name, email, phone,
+        address, message, language, paid, created_at FROM bookings WHERE status != 'unconfirmed' AND status != 'expired'
+        AND ends_at >= ? AND starts_at <= ? ORDER BY starts_at`).all(from, to);
+      const blocked = db.prepare("SELECT date FROM blocked_days WHERE date >= ? ORDER BY date").all(localDate(now(), timeZone)).map((row) => row.date);
+      return { json: { bookings, blocked, timeZone } };
+    }),
+    "POST /api/admin/bookings/:id/approve": guarded(async ({ params }) => {
+      const approved = setStatus(params.id, ["pending"], "approved");
+      await mailer.send(approvedEmail(approved, timeZone));
+      return { json: { ok: true } };
+    }),
+    "POST /api/admin/bookings/:id/refuse": guarded(async ({ params }) => {
+      const refused = setStatus(params.id, ["pending"], "refused");
+      await mailer.send(refusedEmail(refused, timeZone));
+      return { json: { ok: true } };
+    }),
+    "POST /api/admin/bookings/:id/cancel": guarded(async ({ params }) => {
+      const cancelled = setStatus(params.id, ["approved", "pending"], "cancelled");
+      await mailer.send(cancelledEmail(cancelled, timeZone));
+      return { json: { ok: true } };
+    }),
+    "POST /api/admin/bookings/:id/paid": guarded(({ params, body }) => {
+      booking(params.id);
+      db.prepare("UPDATE bookings SET paid = ?, updated_at = ? WHERE id = ?").run(body?.paid ? 1 : 0, iso(now()), params.id);
+      return { json: { ok: true } };
+    }),
+    "POST /api/admin/blocked-days": guarded(({ body }) => {
+      if (!isDate(body?.date)) throw new HttpError(400, "date=YYYY-MM-DD");
+      if (body.blocked) db.prepare("INSERT OR IGNORE INTO blocked_days (date, created_at) VALUES (?, ?)").run(body.date, iso(now()));
+      else db.prepare("DELETE FROM blocked_days WHERE date = ?").run(body.date);
+      return { json: { ok: true } };
+    })
+  };
+}
+
 // src/main.js
-var SERVER_VERSION = "0.2.0";
+var SERVER_VERSION = "0.3.0";
 var SWEEP_MS = 60 * 1e3;
 function buildServer(config, log = console, { now = Date.now, mailer = createMailer(config, log) } = {}) {
   const db = openDatabase(config.dataDir);
-  const server = createApp(apiRoutes({ db, mailer, config, now, version: SERVER_VERSION }), log);
-  return { server, db, mailer };
+  const routes = { ...apiRoutes({ db, mailer, config, now, version: SERVER_VERSION }), ...adminRoutes({ db, mailer, config, now }) };
+  const server = createApp(routes, log);
+  const sweep = async () => {
+    expireHolds(db, now());
+    for (const booking of dueReminders(db, now(), config.catalogue.rules.reminderHoursBefore)) {
+      await mailer.send(reminderEmail(booking, config.catalogue.timezone)).catch((error) => log.error(error));
+    }
+  };
+  return { server, db, mailer, sweep };
 }
 var isEntry = process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop());
 if (isEntry) {
   const config = loadConfig();
-  const { server, db, mailer } = buildServer(config);
-  const sweep = setInterval(() => expireHolds(db, Date.now()), SWEEP_MS);
+  const { server, db, mailer, sweep: runSweep } = buildServer(config);
+  const sweep = setInterval(() => runSweep().catch((error) => console.error(error)), SWEEP_MS);
   server.listen(config.port, "127.0.0.1", () => console.info(`InvestorsJourney server ${SERVER_VERSION} on 127.0.0.1:${config.port} (mail: ${mailer.mode})`));
   const stop = () => {
     clearInterval(sweep);

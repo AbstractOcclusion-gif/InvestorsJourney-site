@@ -48,6 +48,21 @@ if [ -f "$HERE/server.mjs" ]; then
   install -d -o root -g "$SERVER_USER" -m 750 /etc/investorsjourney
   # The settings hold the Gmail app password: written once from the template, never overwritten by a deploy.
   [ -f /etc/investorsjourney/server.env ] || install -o root -g "$SERVER_USER" -m 640 "$HERE/server.env.example" /etc/investorsjourney/server.env
+  # Secrets from the deploy job (GitHub secrets SMTP_PASS, ADMIN_PASSWORD), set in the settings, then the file is gone.
+  if [ -f "$HERE/secrets.env" ]; then
+    while IFS='=' read -r key value; do
+      case "$key" in SMTP_PASS|ADMIN_PASSWORD) ;; *) continue ;; esac
+      [ -n "$value" ] || continue
+      escaped=$(printf '%s' "$value" | sed -e 's/[\\/&|]/\\&/g')
+      if grep -q "^$key=" /etc/investorsjourney/server.env; then
+        sed -i "s|^$key=.*|$key=$escaped|" /etc/investorsjourney/server.env
+      else
+        printf '%s=%s\n' "$key" "$value" >> /etc/investorsjourney/server.env
+      fi
+    done < "$HERE/secrets.env"
+    shred -u "$HERE/secrets.env" 2>/dev/null || rm -f "$HERE/secrets.env"
+    echo "Secrets set: $(grep -c '^\(SMTP_PASS\|ADMIN_PASSWORD\)=.' /etc/investorsjourney/server.env) of 2"
+  fi
   install -d -o root -g root -m 755 /opt/investorsjourney
   install -o root -g root -m 644 "$HERE/server.mjs" /opt/investorsjourney/server.mjs
   for unit in investorsjourney-server.service investorsjourney-backup.service investorsjourney-backup.timer; do

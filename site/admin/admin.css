@@ -1,0 +1,21 @@
+/* Rose's admin page: phone first, large targets, the site's colours and type. */
+body.admin{background:var(--paper)}
+.admin .wrap{max-width:760px;padding-top:24px;padding-bottom:60px}
+.admin-head{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.admin-head h1{font-size:clamp(30px,6vw,44px)}
+.admin-card{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff8}
+.admin-card h3{font-size:20px;margin-bottom:4px}
+.admin-card p{margin:2px 0;color:var(--ink-soft);font-size:15px}
+.admin-card .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.admin-card .actions .btn,.admin-card .actions a{min-height:44px}
+.admin-tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto}
+.admin-tabs button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;font:inherit;color:var(--ink);cursor:pointer}
+.admin-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--paper-alt);margin-left:6px}
+.tag.paid{background:#d8ead9}
+.day-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.day-row.blocked .day-name{text-decoration:line-through;color:var(--muted)}
+.day-row small{display:block;color:var(--muted)}
+.admin-status{min-height:1.4em;color:var(--ink-soft)}
+.admin-status.is-error{color:#a33}
+.empty{color:var(--muted)}
