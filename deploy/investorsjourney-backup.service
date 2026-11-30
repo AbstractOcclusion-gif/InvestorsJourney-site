@@ -1,0 +1,7 @@
+# Copies the booking database (SQLite online backup, safe while the server runs) and keeps the last 14 copies.
+[Unit]
+Description=Backup of the InvestorsJourney booking database
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'sqlite3 /var/lib/investorsjourney/investorsjourney.sqlite ".backup /var/backups/investorsjourney/bookings-$(date +%%Y%%m%%d-%%H%%M).sqlite" && ls -1t /var/backups/investorsjourney/bookings-*.sqlite | tail -n +15 | xargs -r rm --'

@@ -1,0 +1,22 @@
+# The Source de la Tranquillité booking server (Node 22). Settings and secrets in /etc/investorsjourney/server.env.
+[Unit]
+Description=InvestorsJourney booking server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=investorsjourney
+Group=investorsjourney
+EnvironmentFile=/etc/investorsjourney/server.env
+ExecStart=/opt/node/bin/node --disable-warning=ExperimentalWarning /opt/investorsjourney/server.mjs
+Restart=always
+RestartSec=3
+# Hardening: the service can only write its database folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/investorsjourney
+
+[Install]
+WantedBy=multi-user.target

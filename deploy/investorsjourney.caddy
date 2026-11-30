@@ -1,5 +1,10 @@
 # Imported inside the tarotmaster.fr site block (TarotMaster's Caddyfile imports /etc/caddy/tarotmaster.d/*.caddy):
 # the test site at https://tarotmaster.fr/rose/ until the retreat has its own domain. Installed by install.sh.
+# The API comes first: /rose/api/... goes to the booking server as /api/...
+handle /rose/api/* {
+	uri strip_prefix /rose
+	reverse_proxy 127.0.0.1:8091
+}
 redir /rose /rose/
 handle_path /rose/* {
 	root * /var/www/investorsjourney
