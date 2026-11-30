@@ -11232,21 +11232,57 @@ var catalogue_default = {
   sessions: {
     durationMinutes: 120,
     priceEur: 50,
-    startTimes: ["09:00", "11:00", "14:00", "16:00", "18:00"],
-    therapies: ["massage", "tre", "hypnotherapy", "ifs", "nutrition"],
-    openWeekdays: [1, 2, 3, 4, 5, 6, 7],
+    startTimes: [
+      "09:00",
+      "11:00",
+      "14:00",
+      "16:00",
+      "18:00"
+    ],
+    openingHours: {
+      "1": [
+        "09:00",
+        "20:00"
+      ],
+      "3": [
+        "09:00",
+        "20:00"
+      ],
+      "4": [
+        "09:00",
+        "20:00"
+      ],
+      "5": [
+        "09:00",
+        "20:00"
+      ],
+      "6": [
+        "09:00",
+        "12:00"
+      ]
+    },
+    therapies: [
+      "massage",
+      "tre",
+      "hypnotherapy",
+      "ifs",
+      "nutrition"
+    ],
     minNoticeHours: 24,
     bookAheadDays: 120
   },
   stay: {
-    bungalows: ["bungalow-1", "bungalow-2"],
-    basePriceEur: 200,
-    extraPersonEur: 50,
-    maxPersons: 4,
+    bungalows: [
+      "bungalow-1",
+      "bungalow-2"
+    ],
+    pricePerNightEur: 200,
+    extraPersonPerNightEur: 50,
+    maxPersons: 2,
     minNights: 1,
     maxNights: 3,
-    checkInTime: "16:00",
-    checkOutTime: "11:00"
+    checkInTime: "11:00",
+    checkOutTime: "09:00"
   },
   homeVisit: {
     persons: 4,
@@ -11259,7 +11295,9 @@ var catalogue_default = {
     reminderHoursBefore: 24,
     voucherValidityMonths: 12
   },
-  pendingFromRose: ["sessions.openWeekdays", "stay.maxPersons", "stay.checkInTime", "stay.checkOutTime", "longer stay prices"]
+  pendingFromRose: [
+    "stay.extraPersonPerNightEur: is the extra person 50 \u20AC per night or per stay?"
+  ]
 };
 
 // src/config.js
@@ -11272,8 +11310,11 @@ function validateCatalogue(c) {
   const problems = [
     [positive(sessions.durationMinutes) && positive(sessions.priceEur), "sessions: duration and price"],
     [sessions.startTimes.length > 0 && sessions.startTimes.every((t) => TIME.test(t)), "sessions.startTimes: HH:MM"],
-    [sessions.openWeekdays.every((d) => Number.isInteger(d) && d >= 1 && d <= 7), "sessions.openWeekdays: 1 (Monday) to 7"],
-    [stay.bungalows.length > 0 && positive(stay.basePriceEur) && stay.extraPersonEur >= 0, "stay: bungalows and prices"],
+    [
+      Object.entries(sessions.openingHours).every(([day, hours]) => /^[1-7]$/.test(day) && hours.length === 2 && hours.every((t) => TIME.test(t)) && hours[0] < hours[1]),
+      'sessions.openingHours: weekday 1 (Monday) to 7 \u2192 ["HH:MM", "HH:MM"]'
+    ],
+    [stay.bungalows.length > 0 && positive(stay.pricePerNightEur) && stay.extraPersonPerNightEur >= 0, "stay: bungalows and prices"],
     [stay.minNights >= 1 && stay.maxNights >= stay.minNights && stay.maxPersons >= 1, "stay: nights and persons"],
     [TIME.test(stay.checkInTime) && TIME.test(stay.checkOutTime), "stay: check-in / check-out HH:MM"],
     [positive(homeVisit.persons) && positive(homeVisit.priceEur) && TIME.test(homeVisit.from) && TIME.test(homeVisit.until), "homeVisit"],
