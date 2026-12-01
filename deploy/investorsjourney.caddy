@@ -8,5 +8,9 @@ handle /rose/api/* {
 redir /rose /rose/
 handle_path /rose/* {
 	root * /var/www/investorsjourney
+	# Pages, data and models keep their names from one build to the next, so the browser must check each time
+	# (a quick "not modified" when nothing changed). Files under /assets/ carry a hash in their name and stay cached.
+	@unversioned not path /assets/*
+	header @unversioned Cache-Control "no-cache"
 	file_server
 }

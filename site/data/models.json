@@ -36,10 +36,10 @@
     {
       "id": "kerterres",
       "url": "/models/kerterre.glb",
-      "lat": 43.4402,
-      "lon": 2.882091,
+      "lat": 43.440187,
+      "lon": 2.882088,
       "lengthM": 10,
-      "yawDeg": 170,
+      "yawDeg": -10,
       "scale": 1,
       "yOffsetM": 0,
       "visible": true
