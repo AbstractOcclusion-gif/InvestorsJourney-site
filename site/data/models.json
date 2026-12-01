@@ -17,6 +17,83 @@
       "levelMarginM": 2,
       "levelBlendM": 4,
       "visible": true
+    },
+    {
+      "id": "greenhouse",
+      "url": "/models/greenhouse.glb",
+      "lat": 43.440199,
+      "lon": 2.881734,
+      "lengthM": 5,
+      "yawDeg": 0,
+      "scale": 1,
+      "yOffsetM": 0,
+      "visible": true
+    },
+    {
+      "id": "kerterre-1",
+      "url": "/models/kerterre.glb",
+      "lat": 43.440225,
+      "lon": 2.882104,
+      "lengthM": 4.5,
+      "yawDeg": 180,
+      "scale": 1,
+      "yOffsetM": 0,
+      "visible": true
+    },
+    {
+      "id": "kerterre-2",
+      "url": "/models/kerterre.glb",
+      "lat": 43.440175,
+      "lon": 2.882104,
+      "lengthM": 4.5,
+      "yawDeg": 180,
+      "scale": 1,
+      "yOffsetM": 0,
+      "visible": true
+    },
+    {
+      "id": "goat-shelter",
+      "url": "/models/goat-shelter.glb",
+      "lat": 43.440051,
+      "lon": 2.882289,
+      "lengthM": 3.2,
+      "yawDeg": -90,
+      "scale": 1,
+      "yOffsetM": 0,
+      "visible": true
+    },
+    {
+      "id": "chicken-coop",
+      "url": "/models/chicken-coop.glb",
+      "lat": 43.440015,
+      "lon": 2.882289,
+      "lengthM": 3,
+      "yawDeg": -90,
+      "scale": 1,
+      "yOffsetM": 0,
+      "visible": true
+    },
+    {
+      "id": "rabbit-hutch",
+      "url": "/models/rabbit-hutch.glb",
+      "lat": 43.439979,
+      "lon": 2.882289,
+      "lengthM": 2.5,
+      "yawDeg": -90,
+      "scale": 1,
+      "yOffsetM": 0,
+      "visible": true
+    },
+    {
+      "id": "compost-shed",
+      "url": "/models/compost-shed.glb",
+      "lat": 43.439943,
+      "lon": 2.882289,
+      "lengthM": 3,
+      "yawDeg": -90,
+      "scale": 1,
+      "yOffsetM": 0,
+      "visible": true
     }
   ]
 }
