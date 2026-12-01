@@ -92,6 +92,13 @@
     #poi-card { position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: calc(100px + env(safe-area-inset-bottom));
       max-width: min(360px, calc(100vw - 24px)); max-height: max(80px, calc(100dvh - 155px)); overflow: auto; padding: 14px; display: none; }
     #poi-card.open { display: block; }
+    /* Reduce: only the name and the buttons stay, so the scene shows (kept from place to place until opened again). */
+    #poi-card-fold { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; font-size: 16px; line-height: 1; }
+    #poi-card-fold::before { content: "▾"; }
+    #poi-card.folded #poi-card-fold::before { content: "▴"; }
+    #poi-card h2 { padding-right: 34px; }
+    #poi-card.folded .eyebrow, #poi-card.folded #poi-card-text, #poi-card.folded #poi-card-photos { display: none; }
+    #poi-card.folded h2 { margin-bottom: 8px; }
     #poi-card h2 { margin: 0 0 6px; font-size: 25px; }
     #poi-card p { margin: 0 0 8px; }
     /* Small phones: the card becomes a compact sheet at the bottom and takes the time dock's place while it is open. */
@@ -103,6 +110,15 @@
       #poi-card-text:not(.expanded) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
       #poi-card #poi-card-photos img { height: 15dvh; }
       #poi-card #poi-card-photos .photo-placeholder { min-height: 40px; }
+    }
+    /* Landscape phones: little height, so a narrower card, two lines of text and a lower picture. */
+    @media (min-width: 650px) and (max-height: 480px) {
+      #poi-card { max-width: 280px; padding: 10px 12px; }
+      #poi-card h2 { font-size: 19px; margin-bottom: 4px; }
+      #poi-card p { font-size: 13px; margin-bottom: 6px; }
+      #poi-card-text:not(.expanded) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+      #poi-card #poi-card-photos img { height: 17dvh; }
+      #poi-card #poi-card-photos .photo-placeholder { min-height: 32px; }
     }
     /* Zone view: everything outside the open zone is blurred; the clear hole follows the zone (set by zone-view.js). */
     /* #edit layout editor (dev only) */
@@ -134,7 +150,7 @@
     #photo-viewer[hidden] { display: none; }
     #photo-viewer img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   </style>
-  <script type="module" crossorigin src="../assets/index-D4rK-it-.js"></script>
+  <script type="module" crossorigin src="../assets/index-DJYFLrRX.js"></script>
 </head>
 <body data-place-labels="auto">
   <canvas id="viewport"></canvas>
@@ -195,6 +211,7 @@
   </div>
   <div id="poi-card" hidden class="visitor-ui" role="dialog" aria-labelledby="poi-card-title" aria-live="polite">
     <div class="eyebrow" id="poi-card-category"></div>
+    <button type="button" id="poi-card-fold" aria-expanded="true"></button>
     <h2 id="poi-card-title"></h2>
     <p id="poi-card-text"></p>
     <div id="poi-card-photos"></div>
