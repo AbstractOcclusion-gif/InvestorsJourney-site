@@ -30,23 +30,12 @@
       "visible": true
     },
     {
-      "id": "kerterre-1",
+      "id": "kerterres",
       "url": "/models/kerterre.glb",
-      "lat": 43.440225,
-      "lon": 2.882104,
-      "lengthM": 4.5,
-      "yawDeg": 180,
-      "scale": 1,
-      "yOffsetM": 0,
-      "visible": true
-    },
-    {
-      "id": "kerterre-2",
-      "url": "/models/kerterre.glb",
-      "lat": 43.440175,
-      "lon": 2.882104,
-      "lengthM": 4.5,
-      "yawDeg": 180,
+      "lat": 43.4402,
+      "lon": 2.882091,
+      "lengthM": 10,
+      "yawDeg": 170,
       "scale": 1,
       "yOffsetM": 0,
       "visible": true
