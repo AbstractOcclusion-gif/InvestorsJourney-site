@@ -21,13 +21,17 @@
     {
       "id": "greenhouse",
       "url": "/models/greenhouse.glb",
-      "lat": 43.440199,
-      "lon": 2.881734,
+      "lat": 43.440173,
+      "lon": 2.881664,
       "lengthM": 5,
       "yawDeg": 0,
       "scale": 1,
       "yOffsetM": 0,
-      "visible": true
+      "visible": true,
+      "levelGround": true,
+      "levelWith": "rose-house",
+      "levelMarginM": 1,
+      "levelBlendM": 5
     },
     {
       "id": "kerterres",
