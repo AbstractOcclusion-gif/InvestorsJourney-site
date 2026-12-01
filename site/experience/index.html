@@ -68,7 +68,7 @@
     .poi-label-distance { font: 11px ui-monospace, monospace; color: #9aa392; }
     .poi-label.is-hover, .poi-label.is-focus { background: var(--poi-red); color: #fff; border-color: var(--poi-red); }
     .poi-label.is-hover .poi-label-category, .poi-label.is-focus .poi-label-category, .poi-label.is-hover .poi-label-distance, .poi-label.is-focus .poi-label-distance { color: #fff; }
-    .poi-label.is-dismissed,
+    .poi-label.is-dismissed, .poi-label.is-crowded,
     body[data-place-labels="hidden"] #labels,
     body[data-place-labels="selected"] .poi-label:not(.is-focus) { visibility: hidden; }
     body[data-place-labels="selected"] .poi-label-category,
@@ -128,9 +128,13 @@
     #poi-card-photos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 0 8px; min-width: 0; }
     #poi-card-photos .photo-placeholder { flex: 1; display: grid; place-items: center; min-height: 96px; border: 1px dashed var(--line); border-radius: 8px;
       color: var(--ink-soft); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-    #poi-card-photos img { height: min(28vh, 200px); border-radius: 8px; scroll-snap-align: start; flex: none; }
+    #poi-card-photos img { height: min(28vh, 200px); border-radius: 8px; scroll-snap-align: start; flex: none; cursor: zoom-in; }
+    #poi-card-photos img:only-child { width: 100%; object-fit: cover; }
+    #photo-viewer { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 12px; background: rgba(12, 16, 13, 0.92); cursor: zoom-out; }
+    #photo-viewer[hidden] { display: none; }
+    #photo-viewer img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   </style>
-  <script type="module" crossorigin src="../assets/index-Dt2bnJZ2.js"></script>
+  <script type="module" crossorigin src="../assets/index-D4rK-it-.js"></script>
 </head>
 <body data-place-labels="auto">
   <canvas id="viewport"></canvas>
@@ -200,6 +204,7 @@
       <button type="button" id="poi-card-close">Back to the valley</button>
     </div>
   </div>
+  <div id="photo-viewer" hidden><img alt=""></div>
   <div id="status" class="loading" role="status">Loading site…</div>
 </body>
 </html>
