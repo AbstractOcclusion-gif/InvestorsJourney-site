@@ -1,6 +1,131 @@
 {
   "schema": "investorsjourney.site-layout",
   "version": 1,
-  "origin": { "lat": 43.440124, "lon": 2.881966 },
-  "boundaries": { "schema": "three-kit.boundary-layout", "version": 1, "runs": [] }
+  "origin": {
+    "lat": 43.440124,
+    "lon": 2.881966
+  },
+  "boundaries": {
+    "schema": "three-kit.boundary-layout",
+    "version": 1,
+    "runs": [
+      {
+        "id": "86bca818-063d-4684-b32c-5c65cb9de78d",
+        "kind": "hedge",
+        "points": [
+          [
+            -31.75,
+            1.75
+          ],
+          [
+            6.75,
+            17.75
+          ]
+        ]
+      },
+      {
+        "id": "eda943c5-d50b-4e4d-ac3e-bcd6cae3810d",
+        "kind": "hedge",
+        "points": [
+          [
+            15,
+            20.75
+          ],
+          [
+            30.5,
+            26.75
+          ]
+        ]
+      },
+      {
+        "id": "b43e555a-f6ba-4630-b78c-a9e7e150c82b",
+        "kind": "electric",
+        "points": [
+          [
+            -32.25,
+            2
+          ],
+          [
+            -15.25,
+            8.5
+          ],
+          [
+            1.25,
+            16.75
+          ],
+          [
+            16.75,
+            21.5
+          ],
+          [
+            29.5,
+            25.5
+          ]
+        ]
+      }
+    ]
+  },
+  "paths": [],
+  "rivers": [
+    {
+      "id": "87905ca3-d236-4258-86b1-342c3b89424f",
+      "widthM": 1,
+      "depthM": 0.3,
+      "bankWidthM": 1,
+      "points": [
+        [
+          -20.25,
+          -5.5
+        ],
+        [
+          -15.75,
+          -3.5
+        ],
+        [
+          -13.5,
+          -2
+        ],
+        [
+          -9.75,
+          -0.5
+        ],
+        [
+          -6,
+          -0.5
+        ],
+        [
+          -2.75,
+          -1.25
+        ],
+        [
+          0.5,
+          -1.75
+        ],
+        [
+          3,
+          -1.25
+        ]
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "kind": "pine",
+      "x": -15.75,
+      "z": 1
+    }
+  ],
+  "structures": [
+    {
+      "kind": "stable",
+      "x": 24.75,
+      "z": -5,
+      "yawDeg": 0
+    }
+  ],
+  "erasedTrees": [
+    15005,
+    14959,
+    14915
+  ]
 }
