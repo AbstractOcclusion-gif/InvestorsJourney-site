@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
   <title>Source de la Tranquility</title>
@@ -26,6 +26,11 @@
     .viewer-menu { position: fixed; top: calc(14px + env(safe-area-inset-top)); width: max-content; }
     #places { left: max(14px, env(safe-area-inset-left)); }
     #settings { right: max(14px, env(safe-area-inset-right)); }
+    /* Back to the website, when the viewer is opened on its own (inside the site's 3D page the site's own menu is there). */
+    #site-link { left: 50%; transform: translateX(-50%); padding: 11px 14px; font-weight: 700; text-decoration: none; }
+    #site-link[hidden] { display: none; }
+    /* Phones: no room between the two menus, so it sits under the first one. */
+    @media (max-width: 649px) { #site-link { left: max(14px, env(safe-area-inset-left)); transform: none; top: calc(64px + env(safe-area-inset-top)); } }
     .viewer-menu summary { padding: 11px 14px; cursor: pointer; font-weight: 700; }
     .viewer-menu[open] { z-index: 2; }
     .menu-content { display: grid; gap: 10px; width: min(250px, calc(100vw - 28px)); padding: 0 12px 12px; }
@@ -150,7 +155,7 @@
     #photo-viewer[hidden] { display: none; }
     #photo-viewer img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   </style>
-  <script type="module" crossorigin src="../assets/index-B5eakdzp.js"></script>
+  <script type="module" crossorigin src="../assets/index-BOx204sy.js"></script>
 </head>
 <body data-place-labels="auto">
   <canvas id="viewport"></canvas>
@@ -165,33 +170,34 @@
     </defs>
   </svg>
   <div id="vignette" aria-hidden="true"></div>
+  <a id="site-link" hidden class="viewer-menu visitor-ui" data-text="siteLink"></a>
   <details id="places" hidden class="viewer-menu visitor-ui">
-    <summary>Explore places</summary>
-    <div id="poi-nav" class="menu-content" aria-label="Points of interest"></div>
+    <summary data-text="explorePlaces">Explore places</summary>
+    <div id="poi-nav" class="menu-content" data-text-label="pointsOfInterest"></div>
   </details>
   <details id="settings" class="viewer-menu visitor-ui">
-    <summary>View settings</summary>
+    <summary data-text="viewSettings">View settings</summary>
     <div class="menu-content">
-      <label>Weather <select id="weather"><option value="auto">Auto weather</option></select></label>
-      <label>Display quality <select id="quality"></select></label>
-      <label>Place labels
+      <label><span data-text="weather">Weather</span> <select id="weather"><option value="auto" data-text="autoWeather">Auto weather</option></select></label>
+      <label><span data-text="displayQuality">Display quality</span> <select id="quality"></select></label>
+      <label><span data-text="placeLabels">Place labels</span>
         <select id="place-labels">
-          <option value="auto">Auto</option>
-          <option value="all">All</option>
-          <option value="selected">Selected only</option>
-          <option value="hidden">Hidden</option>
+          <option value="auto" data-text="labelsAuto">Auto</option>
+          <option value="all" data-text="labelsAll">All</option>
+          <option value="selected" data-text="labelsSelected">Selected only</option>
+          <option value="hidden" data-text="labelsHidden">Hidden</option>
         </select>
       </label>
       <button type="button" id="fullscreen-toggle" hidden>Full screen</button>
-      <p class="viewer-help">Drag to orbit, pinch or scroll to zoom, and select a pin to explore.</p>
+      <p class="viewer-help" data-text="help"></p>
       <button type="button" id="dev-toggle" title="Dev panel (F2)" hidden>Dev tools</button>
     </div>
   </details>
   <div id="time-dock" class="visitor-ui" role="group" aria-labelledby="time-heading">
     <div class="time-heading-row">
-      <h2 id="time-heading">Time of day</h2>
-      <span id="cycle-clock" aria-label="Scene time"></span>
-      <button type="button" id="cycle-toggle" hidden aria-pressed="false">Cycle</button>
+      <h2 id="time-heading" data-text="timeOfDay">Time of day</h2>
+      <span id="cycle-clock" data-text-label="sceneTime"></span>
+      <button type="button" id="cycle-toggle" hidden aria-pressed="false" data-text="cycle">Cycle</button>
     </div>
     <div id="hours"></div>
   </div>
@@ -216,12 +222,12 @@
     <p id="poi-card-text"></p>
     <div id="poi-card-photos"></div>
     <div class="actions">
-      <button type="button" id="poi-card-prev" title="Previous">‹</button>
-      <button type="button" id="poi-card-next" title="Next">›</button>
+      <button type="button" id="poi-card-prev" data-text-title="previous">‹</button>
+      <button type="button" id="poi-card-next" data-text-title="next">›</button>
       <button type="button" id="poi-card-close">Back to the valley</button>
     </div>
   </div>
   <div id="photo-viewer" hidden><img alt=""></div>
-  <div id="status" class="loading" role="status">Loading site…</div>
+  <div id="status" class="loading" role="status" data-text="loading"></div>
 </body>
 </html>
