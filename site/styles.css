@@ -17,6 +17,7 @@
   --maxw:1180px;
   --pad:clamp(20px,5vw,64px);
   --nav-height:clamp(68px,9vw,84px);
+  --subnav-height:40px;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 
@@ -204,7 +205,19 @@ footer .brand-text{font-size:22px}
 .subnav .wrap{display:flex;gap:clamp(16px,2.4vw,30px);overflow-x:auto;white-space:nowrap;padding-block:10px}
 .subnav a{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink-soft)}
 .subnav a.active,.subnav a:hover{color:var(--accent)}
-.subnav + .subhero{padding-top:180px}
+.subnav + .subhero{padding-top:calc(140px + var(--subnav-height))}
+.subnav + .hero{margin-top:calc(var(--nav-height) + var(--subnav-height))}
+/* Therapies page: one block per therapy, reached from the sub-menu (the fixed header and bar must not cover its title) */
+.therapy-list{display:grid;gap:clamp(40px,6vw,72px)}
+.therapy{max-width:760px;scroll-margin-top:calc(var(--nav-height) + var(--subnav-height) + 20px)}
+.therapy blockquote{margin:0 0 1em}
+.therapy .results-photo{margin-top:1.4em}
+.method a.m{display:block;color:inherit}
+.method a.m:hover h4{color:var(--accent)}
+.care-note{margin-top:1.2em;font-size:13px;color:var(--ink-soft);border-left:2px solid var(--line);padding-left:12px}
+.read-more{margin-top:1.2em}
+.read-more summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.read-more .prose{margin-top:1em}
 .footer-links{display:flex;flex-wrap:wrap;gap:18px}
 .footer-links a{text-decoration:underline;text-underline-offset:.3em}
 
